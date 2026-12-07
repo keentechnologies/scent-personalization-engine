@@ -1,13 +1,20 @@
 "use client";
 
-import { Suspense } from "react";
+import { Suspense, useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { CheckCircle2, Sparkles, Calendar, MapPin, Gift } from "lucide-react";
+import { clearSessionId } from "@/services/session";
 
 function SuccessContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const orderId = searchParams.get("order_id") || "N/A";
+  const orderNumber = searchParams.get("order_number");
+  const displayOrderRef = orderNumber || orderId;
+
+  useEffect(() => {
+    clearSessionId();
+  }, []);
 
   // Calculate estimated delivery date (4 days from now)
   const deliveryDate = new Date();
@@ -20,16 +27,16 @@ function SuccessContent() {
   });
 
   return (
-    <main className="min-h-screen bg-[#151311] text-[#f3efe8] font-sans flex items-center justify-center p-6 relative grain-overlay overflow-hidden">
+    <main className="min-h-screen bg-[#151311] text-[#f3efe8] font-sans flex items-center justify-center p-4 sm:p-6 relative grain-overlay overflow-hidden">
       {/* Visual lighting background effects */}
       <div className="absolute top-[-200px] left-[-200px] w-[500px] h-[500px] bg-[radial-gradient(circle,rgba(196,130,58,0.06)_0%,transparent_75%)] pointer-events-none" />
       <div className="absolute bottom-[-200px] right-[-200px] w-[500px] h-[500px] bg-[radial-gradient(circle,rgba(196,130,58,0.04)_0%,transparent_75%)] pointer-events-none" />
 
       {/* Main card */}
-      <div className="max-w-[480px] w-full text-center space-y-8 relative z-10 card-glow p-8 md:p-10 border border-[#332d28]/60 bg-[#1d1a17]/45 rounded-[36px] shadow-2xl flex flex-col items-center">
+      <div className="max-w-[480px] w-full text-center space-y-6 sm:space-y-8 relative z-10 card-glow p-6 sm:p-8 md:p-10 border border-[#332d28]/60 bg-[#1d1a17]/45 rounded-[28px] sm:rounded-[36px] shadow-2xl flex flex-col items-center">
         {/* Animated Check circle */}
-        <div className="w-16 h-16 bg-[#c4823a]/12 border border-[#c4823a]/30 rounded-full flex items-center justify-center text-[#c4823a] shadow-inner mb-2 animate-bounce">
-          <CheckCircle2 className="w-9 h-9 stroke-[1.5px]" />
+        <div className="w-14 h-14 sm:w-16 sm:h-16 bg-[#c4823a]/12 border border-[#c4823a]/30 rounded-full flex items-center justify-center text-[#c4823a] shadow-inner mb-1 sm:mb-2 animate-bounce">
+          <CheckCircle2 className="w-8 h-8 sm:w-9 sm:h-9 stroke-[1.5px]" />
         </div>
 
         {/* Header Titles */}
@@ -37,10 +44,10 @@ function SuccessContent() {
           <span className="eyebrow text-[10px] bg-[#c4823a]/10 border border-[#c4823a]/20 rounded-md px-2.5 py-0.5 font-bold tracking-widest uppercase text-[#c4823a]">
             Order Confirmed
           </span>
-          <h1 className="heading-serif text-3xl font-extrabold tracking-tight">
+          <h1 className="heading-serif text-2xl sm:text-3xl font-extrabold tracking-tight">
             Crafting Begun!
           </h1>
-          <p className="text-[13.5px] text-[#b8aea1] leading-relaxed max-w-sm mx-auto">
+          <p className="text-[13px] sm:text-[13.5px] text-[#b8aea1] leading-relaxed max-w-sm mx-auto">
             Your custom botanical fragrance is being compounded. We mix each batch fresh upon order validation.
           </p>
         </div>
@@ -52,10 +59,10 @@ function SuccessContent() {
             <Gift className="w-4.5 h-4.5 text-[#c4823a] mt-0.5 flex-shrink-0" />
             <div>
               <span className="text-[10px] text-[#6b6057] font-bold uppercase tracking-wider">
-                Order ID
+                Order No
               </span>
-              <p className="text-[13px] text-[#f3efe8] font-mono select-all truncate max-w-[280px]">
-                {orderId}
+              <p className="text-[12.5px] sm:text-[13px] text-[#f3efe8] font-mono select-all truncate max-w-[200px] sm:max-w-[280px]">
+                {displayOrderRef}
               </p>
             </div>
           </div>
@@ -107,10 +114,12 @@ function SuccessContent() {
             Start New Scent Quiz
           </button>
           <button
-            onClick={() => router.push("/shipping")}
-            className="btn-outline w-full h-[50px] rounded-xl text-[13.5px] font-medium tracking-wide transition-all active:scale-[0.98]"
+            type="button"
+            disabled
+            className="btn-outline w-full h-[50px] rounded-xl text-[13.5px] font-medium tracking-wide opacity-45 cursor-not-allowed select-none"
+            title="Order history will be available soon"
           >
-            Go Back
+            See Your Orders
           </button>
         </div>
       </div>

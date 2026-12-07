@@ -5,38 +5,13 @@ import { useRouter } from "next/navigation";
 import {
   submitGenderStage,
   getGenderStage,
-} from "@/services/api/gender";
+} from "@/services/api/quiz";
+import { getSessionId } from "@/services/session";
+import {
+  genderQuestions as questions,
+  genderOptions as options,
+} from "@/constants/quiz";
 import GenderConfirmationModal from "./gender-confirmation-modal";
-
-const questions = [
-  {
-    key: "masculine_score",
-    question: "Masculine preference",
-  },
-  {
-    key: "feminine_score",
-    question: "Feminine preference",
-  },
-  {
-    key: "unisex_score",
-    question: "Unisex preference",
-  },
-];
-
-const options = [
-  {
-    label: "Yes",
-    value: 1,
-  },
-  {
-    label: "I do not mind",
-    value: 0.5,
-  },
-  {
-    label: "No",
-    value: 0,
-  },
-];
 
 type GenderState = {
   masculine_score: number;
@@ -69,7 +44,7 @@ export default function GenderStage() {
   const submitGender = async () => {
     try {
       setLoading(true);
-      const sessionId = localStorage.getItem("session_id");
+      const sessionId = getSessionId();
 
       if (!sessionId) {
         throw new Error("Session not found");
@@ -113,7 +88,7 @@ export default function GenderStage() {
   useEffect(() => {
     const fetchGenderStage = async () => {
       try {
-        const sessionId = localStorage.getItem("session_id");
+        const sessionId = getSessionId();
         if (!sessionId) {
           return;
         }

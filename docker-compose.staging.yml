@@ -1,0 +1,67 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: perfume_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # UNCOMMENT LATER: Enable Redis when adding rate limiting & NimbusPost caching
+  # redis:
+  #   image: redis:7-alpine
+  #   container_name: perfume_redis
+  #   restart: unless-stopped
+  #   ports:
+  #     - "127.0.0.1:6379:6379"
+  #   healthcheck:
+  #     test: ["CMD", "redis-cli", "ping"]
+  #     interval: 10s
+  #     timeout: 5s
+  #     retries: 5
+
+  # UNCOMMENT LATER: Enable Mosquitto MQTT when deploying Ops / ESP32 dispenser hardware
+  # mosquitto:
+  #   image: eclipse-mosquitto:2.0
+  #   container_name: perfume_mqtt
+  #   restart: unless-stopped
+  #   ports:
+  #     - "1883:1883"
+  #     - "127.0.0.1:9001:9001"
+  #   volumes:
+  #     - ./mosquitto/config/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+  #     - mosquitto_data:/mosquitto/data
+  #     - mosquitto_log:/mosquitto/log
+
+  backend:
+    build:
+      context: ./backend
+    container_name: perfume_backend
+    restart: unless-stopped
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      # UNCOMMENT LATER: Enable when Redis service above is uncommented
+      # redis:
+      #   condition: service_healthy
+    env_file:
+      - ./backend/.env
+
+volumes:
+  postgres_data:
+  # UNCOMMENT LATER: Enable when Mosquitto service above is uncommented
+  # mosquitto_data:
+  # mosquitto_log:

@@ -15,6 +15,7 @@ const STAGE_LABELS: Record<string, string> = {
   perception: "Perception",
   personality: "Personality",
   occasion: "Occasion",
+  cart: "Fragrance Matches (Cart)",
 };
 
 export default function SessionRecoveryModal({

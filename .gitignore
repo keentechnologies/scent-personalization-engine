@@ -1,4 +1,7 @@
 .env
+.env.*
+!.env.example
+!**/.env.example
 
 __pycache__/
 *.pyc
@@ -7,4 +10,4 @@ node_modules
 
 dist
 
-venv/
+.venv//backend/scripts/quiz_batch_runner/quiz_batch_test.db

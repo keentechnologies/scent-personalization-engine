@@ -2,8 +2,12 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import OTPModal from "./otp-modal";
+
+const INDIAN_MOBILE_REGEX = /^[6-9]\d{9}$/;
+const SDK_POLL_INTERVAL_MS = 150;
+const SDK_MAX_POLL_ATTEMPTS = 100; // ~15 seconds max wait
 
 const containerVariants = {
   hidden: {},
@@ -24,54 +28,86 @@ export default function LoginForm() {
   const [openOTP, setOpenOTP] = useState(false);
   const [msgReady, setMsgReady] = useState(false);
   const [isSending, setIsSending] = useState(false);
+  const [error, setError] = useState("");
 
-  const widgetId = "3665736d6432313734393831";
-  const tokenAuth = "518113TCEO4Ahdl56a0c622dP1";
-
-  /* ── MSG91 SDK init (backend logic — untouched) ── */
+  
   useEffect(() => {
-    if (window.__msg91Initialized) return;
+    let attempts = 0;
 
-    const initializeMSG91 = () => {
+    const tryInitialize = (): boolean => {
+      if (window.__msg91Initialized) {
+        setMsgReady(true);
+        return true;
+      }
+
+      const widgetId = process.env.NEXT_PUBLIC_MSG91_WIDGET_ID;
+      const tokenAuth = process.env.NEXT_PUBLIC_MSG91_TOKEN_AUTH;
+
+      if (!widgetId || !tokenAuth) {
+        setError("Verification configuration is missing. Please check frontend .env.");
+        return true;
+      }
+
       if (!window.initSendOTP) {
-        console.log("MSG91 SDK not loaded yet");
-        return;
+        return false;
       }
 
       const configuration = {
         widgetId,
         tokenAuth,
         exposeMethods: true,
-        captchaRenderId: "msg91-captcha",
+        // captchaRenderId: "msg91-captcha", // Disabled captcha
         success: (data: unknown) => {
           console.log("SUCCESS", data);
         },
-        failure: (error: unknown) => {
-          console.log("FAILURE", error);
+        failure: (err: unknown) => {
+          console.log("FAILURE", err);
         },
       };
 
       window.initSendOTP(configuration);
       window.__msg91Initialized = true;
       setMsgReady(true);
-      console.log("MSG91 INITIALIZED");
+      return true;
     };
 
-    const timer = setTimeout(() => {
-      initializeMSG91();
-    }, 1000);
+    const initialTimer = setTimeout(() => {
+      if (tryInitialize()) return;
 
-    return () => clearTimeout(timer);
+      const interval = setInterval(() => {
+        attempts += 1;
+        if (tryInitialize()) {
+          clearInterval(interval);
+        } else if (attempts >= SDK_MAX_POLL_ATTEMPTS) {
+          clearInterval(interval);
+          setError("Unable to load verification service. Please refresh the page.");
+        }
+      }, SDK_POLL_INTERVAL_MS);
+
+      cleanupInterval = () => clearInterval(interval);
+    }, 0);
+
+    let cleanupInterval: (() => void) | undefined;
+
+    return () => {
+      clearTimeout(initialTimer);
+      cleanupInterval?.();
+    };
   }, []);
 
-  /* ── Send OTP handler (backend logic — untouched) ── */
+
   const handleContinue = () => {
-    if (!phone) return;
-    if (!window.sendOtp) {
-      console.log("sendOtp not available yet");
+    if (!INDIAN_MOBILE_REGEX.test(phone)) {
+      setError("Please enter a valid 10-digit mobile number.");
       return;
     }
 
+    if (!window.sendOtp) {
+      setError("Verification service is not ready yet. Please try again.");
+      return;
+    }
+
+    setError("");
     setIsSending(true);
     window.sendOtp(
       `91${phone}`,
@@ -80,11 +116,19 @@ export default function LoginForm() {
         setIsSending(false);
         setOpenOTP(true);
       },
-      (error) => {
-        console.log("OTP ERROR", error);
+      (err) => {
+        console.log("OTP ERROR", err);
         setIsSending(false);
+        setError("Could not send OTP. Please check your number and try again.");
       },
     );
+  };
+
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (!isDisabled) {
+      handleContinue();
+    }
   };
 
   const isDisabled = !msgReady || phone.trim().length < 10 || isSending;
@@ -99,6 +143,7 @@ export default function LoginForm() {
   const handlePhoneChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const digits = e.target.value.replace(/\D/g, "").slice(0, 10);
     setPhone(digits);
+    if (error) setError("");
   };
 
   return (
@@ -158,55 +203,75 @@ export default function LoginForm() {
             Enter your mobile number to begin your personalised fragrance discovery.
           </motion.p>
 
-          {/* Phone input */}
-          <motion.div variants={itemVariants} className="mt-8">
-            <label
-              htmlFor="phone-input"
-              className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-text-secondary mb-2"
-            >
-              Mobile Number
-            </label>
+          <form onSubmit={handleSubmit} noValidate>
+            {/* Phone input */}
+            <motion.div variants={itemVariants} className="mt-8">
+              <label
+                htmlFor="phone-input"
+                className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-text-secondary mb-2"
+              >
+                Mobile Number
+              </label>
 
-            <div className="flex items-center gap-0 rounded-2xl border border-border bg-[#1d1a17]/60 backdrop-blur-md overflow-hidden transition-all duration-300 focus-within:border-gold focus-within:shadow-[0_0_0_4px_rgba(196,130,58,0.15)]">
-              {/* Country code */}
-              <div className="flex items-center justify-center bg-[#24201d]/50 px-4 h-[52px] border-r border-border shrink-0">
-                <span className="text-[14px] font-semibold text-[#f3efe8] select-none">+91</span>
+              <div className="flex items-center gap-0 rounded-2xl border border-border bg-[#1d1a17]/60 backdrop-blur-md overflow-hidden transition-all duration-300 focus-within:border-gold focus-within:shadow-[0_0_0_4px_rgba(196,130,58,0.15)]">
+                {/* Country code */}
+                <div className="flex items-center justify-center bg-[#24201d]/50 px-4 h-[52px] border-r border-border shrink-0">
+                  <span className="text-[14px] font-semibold text-[#f3efe8] select-none">+91</span>
+                </div>
+
+                {/* Input */}
+                <input
+                  id="phone-input"
+                  type="tel"
+                  inputMode="numeric"
+                  autoComplete="tel-national"
+                  placeholder="98765 43210"
+                  value={formatPhone(phone)}
+                  onChange={handlePhoneChange}
+                  className="h-[52px] flex-1 px-4 text-[17px] font-medium text-[#f3efe8] bg-transparent outline-none placeholder:text-text-secondary/30"
+                />
               </div>
 
-              {/* Input */}
-              <input
-                id="phone-input"
-                type="tel"
-                inputMode="numeric"
-                autoComplete="tel-national"
-                placeholder="98765 43210"
-                value={formatPhone(phone)}
-                onChange={handlePhoneChange}
-                className="h-[52px] flex-1 px-4 text-[17px] font-medium text-[#f3efe8] bg-transparent outline-none placeholder:text-text-secondary/30"
+              {/* Error feedback */}
+              <AnimatePresence>
+                {error && (
+                  <motion.p
+                    initial={{ opacity: 0, y: -6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -6 }}
+                    className="mt-2.5 text-[13px] font-medium text-error"
+                  >
+                    {error}
+                  </motion.p>
+                )}
+              </AnimatePresence>
+
+              {/* Captcha — disabled in MSG91 SDK
+              <div
+              id="msg91-captcha"
+              className="mt-4 flex justify-center rounded-xl border border-border bg-[#24201d]/50 p-3"
               />
-            </div>
+              */}
+            </motion.div>
 
-            {/* Captcha — required by MSG91 */}
-            <div id="msg91-captcha" className="mt-2" />
-          </motion.div>
-
-          {/* Continue button */}
-          <motion.div variants={itemVariants} className="mt-5">
-            <button
-              onClick={handleContinue}
-              disabled={isDisabled}
-              className="group btn-gold w-full h-[52px] rounded-2xl text-[15px] font-semibold tracking-wide relative overflow-hidden active:scale-[0.98] disabled:active:scale-100"
-            >
-              <span className="relative z-10 flex items-center justify-center gap-1.5">
-                {!msgReady
-                  ? "Preparing..."
-                  : isSending
-                    ? "Sending OTP..."
-                    : "Continue →"}
-              </span>
-              <span className="absolute inset-0 z-0 bg-gradient-to-r from-transparent via-white/[0.15] to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700" />
-            </button>
-          </motion.div>
+            {/* Continue button */}
+            <motion.div variants={itemVariants} className="mt-5">
+              <button
+                type="submit"
+                disabled={isDisabled}
+                className="group btn-gold w-full h-[52px] rounded-2xl text-[15px] font-semibold tracking-wide relative overflow-hidden active:scale-[0.98] disabled:active:scale-100"
+              >
+                <span className="relative z-10 flex items-center justify-center gap-1.5">
+                  {!msgReady
+                    ? "Preparing..."
+                    : isSending
+                      ? "Sending OTP..."
+                      : "Continue →"}
+                </span>
+                <span className="absolute inset-0 z-0 bg-gradient-to-r from-transparent via-white/[0.15] to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700" />
+              </button>
+            </motion.div>
+          </form>
 
           {/* Helper text */}
           <motion.p

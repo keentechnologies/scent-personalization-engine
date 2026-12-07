@@ -2,6 +2,8 @@ import os
 
 import httpx
 
+from app.core.config import settings
+
 
 class NimbusPostClient:
 
@@ -12,6 +14,8 @@ class NimbusPostClient:
         self.email = os.getenv("NIMBUS_EMAIL")
 
         self.password = os.getenv("NIMBUS_PASSWORD")
+
+        self.origin_pincode = settings.NIMBUS_ORIGIN_PINCODE
 
         self.token = None
 
@@ -68,7 +72,7 @@ class NimbusPostClient:
         }
 
         payload = {
-            "origin": "560001",
+            "origin": self.origin_pincode,
             "destination": pincode,
             "payment_type": "prepaid",
             "weight": 500,
@@ -78,13 +82,30 @@ class NimbusPostClient:
         }
 
         async with httpx.AsyncClient() as client:
-
             response = await client.post(
                 url,
                 json=payload,
                 headers=headers,
                 timeout=30.0,
             )
+
+            # Re-authenticate once if cached token expired
+            if response.status_code == 401:
+                await self.authenticate()
+                headers["Authorization"] = f"Bearer {self.token}"
+                response = await client.post(
+                    url,
+                    json=payload,
+                    headers=headers,
+                    timeout=30.0,
+                )
+
+        # NimbusPost may return 400/404 JSON for invalid or unserviceable pincodes
+        if response.status_code in (400, 404):
+            try:
+                return response.json()
+            except Exception:
+                return {"status": False, "data": [], "message": "Invalid pincode"}
 
         response.raise_for_status()
 

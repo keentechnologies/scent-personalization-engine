@@ -6,8 +6,12 @@ import { motion, AnimatePresence } from "framer-motion";
 import {
   runPostLoginFlow,
   type ExistingSessionResult,
-} from "@/services/auth/post-login-flow";
-import { createSession } from "@/services/api/session";
+} from "@/services/auth";
+import {
+  setSessionId,
+  startFreshSession,
+  getSessionResumeRoute,
+} from "@/services/session";
 import SessionRecoveryModal from "./session-recovery-modal";
 
 type OTPModalProps = {
@@ -16,11 +20,14 @@ type OTPModalProps = {
 };
 
 const OTP_LENGTH = 4;
+const RESEND_COOLDOWN_SECONDS = 30;
 
 export default function OTPModal({ open, onClose }: OTPModalProps) {
   const router = useRouter();
   const [digits, setDigits] = useState<string[]>(Array(OTP_LENGTH).fill(""));
   const [loading, setLoading] = useState(false);
+  const [resending, setResending] = useState(false);
+  const [cooldown, setCooldown] = useState(0);
   const [error, setError] = useState("");
   const [showRecoveryModal, setShowRecoveryModal] = useState(false);
   const [existingSession, setExistingSession] = useState<{
@@ -30,14 +37,83 @@ export default function OTPModal({ open, onClose }: OTPModalProps) {
 
   const inputRefs = useRef<(HTMLInputElement | null)[]>([]);
 
-  // Focus first input when modal opens
+  // Reset modal state, start resend cooldown, and focus first input when opened
   useEffect(() => {
-    if (open) {
+    if (!open) return;
+
+    const resetTimer = setTimeout(() => {
       setDigits(Array(OTP_LENGTH).fill(""));
       setError("");
-      setTimeout(() => inputRefs.current[0]?.focus(), 200);
-    }
+      setCooldown(RESEND_COOLDOWN_SECONDS);
+    }, 0);
+    const focusTimer = setTimeout(() => inputRefs.current[0]?.focus(), 200);
+
+    return () => {
+      clearTimeout(resetTimer);
+      clearTimeout(focusTimer);
+    };
   }, [open]);
+
+  // Cooldown countdown timer for Resend Code
+  useEffect(() => {
+    if (!open || cooldown <= 0) return;
+
+    const timer = setTimeout(() => {
+      setCooldown((prev) => prev - 1);
+    }, 1000);
+
+    return () => clearTimeout(timer);
+  }, [open, cooldown]);
+
+  const handleVerifySuccess = useCallback(
+    async (data: unknown) => {
+      try {
+        const verifiedData = data as { message: string };
+        const result = await runPostLoginFlow(verifiedData);
+
+        if (result.type === "existing_session") {
+          const existingSessionResult = result as ExistingSessionResult;
+          setExistingSession(existingSessionResult.session);
+          setShowRecoveryModal(true);
+        }
+
+        if (result.type === "new_session") {
+          setSessionId(result.session.id);
+          router.push("/quiz/sensitivity");
+        }
+      } catch (err) {
+        console.log("POST LOGIN FLOW FAILED", err);
+        setError("Verification failed. Please try again.");
+      } finally {
+        setLoading(false);
+      }
+    },
+    [router],
+  );
+
+  const handleVerifyFailure = useCallback((err: unknown) => {
+    console.log("INVALID OTP", err);
+    setError("Invalid OTP. Please check and try again.");
+    setLoading(false);
+    setDigits(Array(OTP_LENGTH).fill(""));
+    setTimeout(() => inputRefs.current[0]?.focus(), 100);
+  }, []);
+
+  const verifyOtpCode = useCallback(
+    (otp: string) => {
+      if (otp.length !== OTP_LENGTH || loading) return;
+
+      if (!window.verifyOtp) {
+        setError("Verification service unavailable. Please refresh the page.");
+        return;
+      }
+
+      setLoading(true);
+      setError("");
+      window.verifyOtp(otp, handleVerifySuccess, handleVerifyFailure);
+    },
+    [loading, handleVerifySuccess, handleVerifyFailure],
+  );
 
   /* ── Handle individual digit input ── */
   const handleDigitChange = useCallback(
@@ -62,8 +138,12 @@ export default function OTPModal({ open, onClose }: OTPModalProps) {
           inputRefs.current[index + 1]?.focus();
         }
       }
+
+      if (newDigits.every((d) => d !== "")) {
+        verifyOtpCode(newDigits.join(""));
+      }
     },
-    [digits],
+    [digits, verifyOtpCode],
   );
 
   const handleKeyDown = useCallback(
@@ -75,75 +155,52 @@ export default function OTPModal({ open, onClose }: OTPModalProps) {
     [digits],
   );
 
-  /* ── Verify OTP (backend logic — untouched) ── */
+  /* ── Session navigation handlers ── */
   const handleContinueSession = () => {
     if (!existingSession) return;
 
-    localStorage.setItem("session_id", existingSession.id);
-    console.log("CONTINUE SESSION:", existingSession.current_stage);
-    router.push(`/quiz/${existingSession.current_stage}`);
+    setSessionId(existingSession.id);
+    router.push(getSessionResumeRoute(existingSession.current_stage));
   };
 
   const handleStartFreshSession = async () => {
     try {
-      const response = await createSession();
-      localStorage.setItem("session_id", response.id);
-      console.log("FRESH SESSION CREATED", localStorage.getItem("session_id"));
+      await startFreshSession();
       router.push("/quiz/sensitivity");
-    } catch (error) {
-      console.log("FAILED TO CREATE FRESH SESSION", error);
+    } catch (err) {
+      console.log("FAILED TO CREATE FRESH SESSION", err);
     }
-  };
-
-  const handleVerifySuccess = async (data: unknown) => {
-    try {
-      const verifiedData = data as { message: string };
-      const result = await runPostLoginFlow(verifiedData);
-
-      if (result.type === "existing_session") {
-        const existingSessionResult = result as ExistingSessionResult;
-        setExistingSession(existingSessionResult.session);
-        setShowRecoveryModal(true);
-      }
-
-      if (result.type === "new_session") {
-        localStorage.setItem("session_id", result.session.id);
-        console.log("NEW SESSION FLOW", result);
-        router.push("/quiz/sensitivity");
-      }
-    } catch (error) {
-      console.log("POST LOGIN FLOW FAILED", error);
-      setError("Verification failed. Please try again.");
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const handleVerifyFailure = (error: unknown) => {
-    console.log("INVALID OTP", error);
-    setError("Invalid OTP. Please check and try again.");
-    setLoading(false);
-    setDigits(Array(OTP_LENGTH).fill(""));
-    setTimeout(() => inputRefs.current[0]?.focus(), 100);
   };
 
   const handleVerifyOTP = () => {
-    const otp = digits.join("");
-    if (otp.length !== OTP_LENGTH) return;
-
-    setLoading(true);
-    setError("");
-    window.verifyOtp(otp, handleVerifySuccess, handleVerifyFailure);
+    verifyOtpCode(digits.join(""));
   };
 
-  // Auto-verify when all 4 digits are filled
-  useEffect(() => {
-    const otp = digits.join("");
-    if (otp.length === OTP_LENGTH && !loading) {
-      handleVerifyOTP();
+  const handleResendOTP = () => {
+    if (cooldown > 0 || resending || loading) return;
+
+    if (!window.retryOtp) {
+      setError("Unable to resend OTP right now. Please try again.");
+      return;
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [digits]);
+
+    setResending(true);
+    setError("");
+    window.retryOtp(
+      '11',
+      () => {
+        setResending(false);
+        setDigits(Array(OTP_LENGTH).fill(""));
+        setCooldown(RESEND_COOLDOWN_SECONDS);
+        inputRefs.current[0]?.focus();
+      },
+      (err) => {
+        console.log("RESEND OTP ERROR", err);
+        setResending(false);
+        setError("Failed to resend code. Please try again.");
+      },
+    );
+  };
 
   if (!open) return null;
 
@@ -236,6 +293,7 @@ export default function OTPModal({ open, onClose }: OTPModalProps) {
 
               {/* Verify button */}
               <button
+                type="button"
                 onClick={handleVerifyOTP}
                 disabled={loading || !isComplete}
                 className="group btn-gold relative mt-6 h-14 w-full overflow-hidden rounded-2xl text-[15px] font-semibold tracking-wide active:scale-[0.98] disabled:active:scale-100"
@@ -256,20 +314,23 @@ export default function OTPModal({ open, onClose }: OTPModalProps) {
               {/* Close / resend */}
               <div className="mt-5 flex items-center justify-between">
                 <button
+                  type="button"
                   onClick={onClose}
                   className="text-[13px] font-medium text-text-secondary hover:text-[#f3efe8] transition-colors cursor-pointer"
                 >
                   ← Change Number
                 </button>
                 <button
-                  onClick={() => {
-                    setDigits(Array(OTP_LENGTH).fill(""));
-                    setError("");
-                    inputRefs.current[0]?.focus();
-                  }}
-                  className="text-[13px] font-medium text-gold hover:text-[#d18d43] transition-colors cursor-pointer"
+                  type="button"
+                  onClick={handleResendOTP}
+                  disabled={cooldown > 0 || resending || loading}
+                  className="text-[13px] font-medium text-gold hover:text-[#d18d43] disabled:text-text-secondary/50 disabled:cursor-not-allowed transition-colors cursor-pointer"
                 >
-                  Resend Code
+                  {resending
+                    ? "Resending..."
+                    : cooldown > 0
+                      ? `Resend in ${cooldown}s`
+                      : "Resend Code"}
                 </button>
               </div>
             </div>

@@ -1,0 +1,1807 @@
+[
+  {
+    "name": "Rutvik",
+    "timestamp": "04/09/2026 22:45:34",
+    "session_id": "7ff068e1-dfa4-447e-bf95-e06eaa004cc9",
+    "user_id": "c75499f6-5fa9-4ae4-bed4-9824b4fb0d07",
+    "shortlisted_accords": [
+      "Pepper Pout",
+      "Almond Milk",
+      "Spiced Woods",
+      "Earthbound",
+      "Coffee Rush",
+      "Peony Blush",
+      "Frangipani",
+      "Neroli Bloom"
+    ],
+    "recommendations": [
+      {
+        "pre_cart_item_id": "01a1e07d-fe1a-7add-b803-5e7312d5d5f1",
+        "recommendation_rank": 1,
+        "is_default_selected": true,
+        "combo_name": "Subtle Assurance",
+        "description": "A mature and composed fragrance with warm spiced woods, creamy almond milk, and a touch of neroli bloom.",
+        "justification": "A mature and composed fragrance with warm spiced woods, creamy almond milk, and a touch of neroli bloom.",
+        "formula": [
+          {
+            "accord_id": "Spiced Woods",
+            "accord_name": "Spiced Woods",
+            "volume_ml": 4.0
+          },
+          {
+            "accord_id": "Almond Milk",
+            "accord_name": "Almond Milk",
+            "volume_ml": 3.0
+          },
+          {
+            "accord_id": "Neroli Bloom",
+            "accord_name": "Neroli Bloom",
+            "volume_ml": 3.0
+          }
+        ],
+        "selections": [
+          {
+            "cart_item_id": "01a1e07d-fe1e-7f40-b51d-d27321cebead",
+            "qty": 1,
+            "size": "100ml"
+          }
+        ],
+        "visual_family_id": "woody_luxury",
+        "image_url": "/static/perfumes/woody_luxury.png",
+        "match_score": 92,
+        "fragrance_family": "Woody Floral",
+        "personality_tags": [
+          "approachable",
+          "calm",
+          "elegant"
+        ]
+      },
+      {
+        "pre_cart_item_id": "01a1e07d-fe1b-7ebb-a6d0-5706ca2de927",
+        "recommendation_rank": 2,
+        "is_default_selected": false,
+        "combo_name": "Energizing Freshness",
+        "description": "A lively and invigorating scent with fresh neroli bloom, soft peony blush, and a warm touch of frangipani.",
+        "justification": "A lively and invigorating scent with fresh neroli bloom, soft peony blush, and a warm touch of frangipani.",
+        "formula": [
+          {
+            "accord_id": "Neroli Bloom",
+            "accord_name": "Neroli Bloom",
+            "volume_ml": 4.5
+          },
+          {
+            "accord_id": "Peony Blush",
+            "accord_name": "Peony Blush",
+            "volume_ml": 3.0
+          },
+          {
+            "accord_id": "Frangipani",
+            "accord_name": "Frangipani",
+            "volume_ml": 2.5
+          }
+        ],
+        "selections": [],
+        "visual_family_id": "fresh_floral",
+        "image_url": "/static/perfumes/fresh_floral.png",
+        "match_score": 88,
+        "fragrance_family": "Fresh Floral",
+        "personality_tags": [
+          "energetic",
+          "fresh",
+          "modern"
+        ]
+      },
+      {
+        "pre_cart_item_id": "01a1e07d-fe1c-7175-8e92-bd5b646fb1a0",
+        "recommendation_rank": 3,
+        "is_default_selected": false,
+        "combo_name": "Warm Connection",
+        "description": "A comforting and inviting fragrance with warm frangipani, creamy almond milk, and a hint of spiced woods.",
+        "justification": "A comforting and inviting fragrance with warm frangipani, creamy almond milk, and a hint of spiced woods.",
+        "formula": [
+          {
+            "accord_id": "Frangipani",
+            "accord_name": "Frangipani",
+            "volume_ml": 4.0
+          },
+          {
+            "accord_id": "Almond Milk",
+            "accord_name": "Almond Milk",
+            "volume_ml": 3.5
+          },
+          {
+            "accord_id": "Spiced Woods",
+            "accord_name": "Spiced Woods",
+            "volume_ml": 2.5
+          }
+        ],
+        "selections": [],
+        "visual_family_id": "amber_soft",
+        "image_url": "/static/perfumes/amber_soft.png",
+        "match_score": 84,
+        "fragrance_family": "Amber Floral",
+        "personality_tags": [
+          "comforting",
+          "warm",
+          "romantic"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "ojasvi",
+    "timestamp": "04/09/2026 22:49:01",
+    "session_id": "ad47e5ee-a877-4671-bc4f-d92e42649c08",
+    "user_id": "d0d20296-056d-4534-b069-9133266d2ac5",
+    "shortlisted_accords": [
+      "Rose and Dew",
+      "Jasmine Classic",
+      "Peony Blush",
+      "Frangipani",
+      "Gardenia Dream",
+      "Vanilla Dream",
+      "Almond Milk",
+      "Coffee Rush"
+    ],
+    "recommendations": [
+      {
+        "pre_cart_item_id": "01a1e085-60d6-7388-9f7f-6fadadfa8eb3",
+        "recommendation_rank": 1,
+        "is_default_selected": true,
+        "combo_name": "Warm Embrace",
+        "description": "A comforting blend of creamy frangipani and almond milk with a fresh hint of rose dew.",
+        "justification": "A comforting blend of creamy frangipani and almond milk with a fresh hint of rose dew.",
+        "formula": [
+          {
+            "accord_id": "Frangipani",
+            "accord_name": "Frangipani",
+            "volume_ml": 4.5
+          },
+          {
+            "accord_id": "Almond Milk",
+            "accord_name": "Almond Milk",
+            "volume_ml": 3.0
+          },
+          {
+            "accord_id": "Rose and Dew",
+            "accord_name": "Rose and Dew",
+            "volume_ml": 2.5
+          }
+        ],
+        "selections": [
+          {
+            "cart_item_id": "01a1e085-60db-766e-807a-69a089cf800e",
+            "qty": 1,
+            "size": "100ml"
+          }
+        ],
+        "visual_family_id": "amber_soft",
+        "image_url": "/static/perfumes/amber_soft.png",
+        "match_score": 93,
+        "fragrance_family": "Floral Warm",
+        "personality_tags": [
+          "comforting",
+          "approachable",
+          "mysterious"
+        ]
+      },
+      {
+        "pre_cart_item_id": "01a1e085-60d7-71bf-94f2-3514e123636c",
+        "recommendation_rank": 2,
+        "is_default_selected": false,
+        "combo_name": "Playful Breeze",
+        "description": "A lively and airy fragrance with peony blush, fresh rose dew, and warm vanilla undertones.",
+        "justification": "A lively and airy fragrance with peony blush, fresh rose dew, and warm vanilla undertones.",
+        "formula": [
+          {
+            "accord_id": "Peony Blush",
+            "accord_name": "Peony Blush",
+            "volume_ml": 4.0
+          },
+          {
+            "accord_id": "Rose and Dew",
+            "accord_name": "Rose and Dew",
+            "volume_ml": 3.0
+          },
+          {
+            "accord_id": "Vanilla Dream",
+            "accord_name": "Vanilla Dream",
+            "volume_ml": 3.0
+          }
+        ],
+        "selections": [],
+        "visual_family_id": "floral_fresh",
+        "image_url": "/static/perfumes/floral_fresh.png",
+        "match_score": 88,
+        "fragrance_family": "Floral Fresh",
+        "personality_tags": [
+          "playful",
+          "energetic",
+          "approachable"
+        ]
+      },
+      {
+        "pre_cart_item_id": "01a1e085-60d8-748a-873e-782db5d8ebac",
+        "recommendation_rank": 3,
+        "is_default_selected": false,
+        "combo_name": "Elegant Harmony",
+        "description": "A refined and sophisticated blend of gardenia, fresh rose dew, and warm almond milk.",
+        "justification": "A refined and sophisticated blend of gardenia, fresh rose dew, and warm almond milk.",
+        "formula": [
+          {
+            "accord_id": "Gardenia Dream",
+            "accord_name": "Gardenia Dream",
+            "volume_ml": 4.5
+          },
+          {
+            "accord_id": "Rose and Dew",
+            "accord_name": "Rose and Dew",
+            "volume_ml": 2.5
+          },
+          {
+            "accord_id": "Almond Milk",
+            "accord_name": "Almond Milk",
+            "volume_ml": 3.0
+          }
+        ],
+        "selections": [],
+        "visual_family_id": "floral_white",
+        "image_url": "/static/perfumes/floral_white.png",
+        "match_score": 85,
+        "fragrance_family": "Floral Elegant",
+        "personality_tags": [
+          "elegant",
+          "sophisticated",
+          "refined"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Vibhu",
+    "timestamp": "06/09/2026 00:57:26",
+    "session_id": "3bf46b06-ca19-46e5-b3b5-27b607c03b35",
+    "user_id": "0d48d717-e454-4555-af22-2ff01512725b",
+    "shortlisted_accords": [
+      "Bergamot Blush",
+      "Citrus Elixir",
+      "Ocean Breeze",
+      "Oceanic Mist",
+      "Neroli Bloom",
+      "Peony Blush",
+      "Lily of the Valley",
+      "Almond Milk"
+    ],
+    "recommendations": [
+      {
+        "pre_cart_item_id": "01a1e07e-c82e-75a9-bc15-ba00e9db03c6",
+        "recommendation_rank": 1,
+        "is_default_selected": true,
+        "combo_name": "Versatile Elegance",
+        "description": "A balanced and adaptable fragrance with a smooth texture and subtle presence.",
+        "justification": "A balanced and adaptable fragrance with a smooth texture and subtle presence.",
+        "formula": [
+          {
+            "accord_id": "Neroli Bloom",
+            "accord_name": "Neroli Bloom",
+            "volume_ml": 4.0
+          },
+          {
+            "accord_id": "Oceanic Mist",
+            "accord_name": "Oceanic Mist",
+            "volume_ml": 3.5
+          },
+          {
+            "accord_id": "Citrus Elixir",
+            "accord_name": "Citrus Elixir",
+            "volume_ml": 2.5
+          }
+        ],
+        "selections": [
+          {
+            "cart_item_id": "01a1e07e-c832-7052-b42f-3de44ed18239",
+            "qty": 1,
+            "size": "100ml"
+          }
+        ],
+        "visual_family_id": "fresh_citrus",
+        "image_url": "/static/perfumes/fresh_citrus.png",
+        "match_score": 93,
+        "fragrance_family": "Fresh Citrus Floral",
+        "personality_tags": [
+          "versatile",
+          "approachable",
+          "professional"
+        ]
+      },
+      {
+        "pre_cart_item_id": "01a1e07e-c82f-7365-9182-c15d8cb54d7e",
+        "recommendation_rank": 2,
+        "is_default_selected": false,
+        "combo_name": "Subtle Sophistication",
+        "description": "A refined and elegant fragrance with a soft and smooth texture.",
+        "justification": "A refined and elegant fragrance with a soft and smooth texture.",
+        "formula": [
+          {
+            "accord_id": "Bergamot Blush",
+            "accord_name": "Bergamot Blush",
+            "volume_ml": 4.5
+          },
+          {
+            "accord_id": "Peony Blush",
+            "accord_name": "Peony Blush",
+            "volume_ml": 3.0
+          },
+          {
+            "accord_id": "Ocean Breeze",
+            "accord_name": "Ocean Breeze",
+            "volume_ml": 2.5
+          }
+        ],
+        "selections": [],
+        "visual_family_id": "floral_fresh",
+        "image_url": "/static/perfumes/floral_fresh.png",
+        "match_score": 88,
+        "fragrance_family": "Floral Fresh",
+        "personality_tags": [
+          "sophisticated",
+          "elegant",
+          "refined"
+        ]
+      },
+      {
+        "pre_cart_item_id": "01a1e07e-c830-7fcd-9ce5-f0e811d76935",
+        "recommendation_rank": 3,
+        "is_default_selected": false,
+        "combo_name": "Casual Comfort",
+        "description": "A relaxed and inviting fragrance with an airy and light texture.",
+        "justification": "A relaxed and inviting fragrance with an airy and light texture.",
+        "formula": [
+          {
+            "accord_id": "Almond Milk",
+            "accord_name": "Almond Milk",
+            "volume_ml": 4.0
+          },
+          {
+            "accord_id": "Oceanic Mist",
+            "accord_name": "Oceanic Mist",
+            "volume_ml": 3.0
+          },
+          {
+            "accord_id": "Lily of the Valley",
+            "accord_name": "Lily of the Valley",
+            "volume_ml": 3.0
+          }
+        ],
+        "selections": [],
+        "visual_family_id": "floral_fresh",
+        "image_url": "/static/perfumes/floral_fresh.png",
+        "match_score": 83,
+        "fragrance_family": "Floral Soft",
+        "personality_tags": [
+          "comforting",
+          "approachable",
+          "calm"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Kushal",
+    "timestamp": "07/09/2026 23:08:06",
+    "session_id": "9ec12f09-2f3c-4db5-a5f7-55522b8beea1",
+    "user_id": "300c6a22-83f9-4d6c-aa21-fe4a3b9c2ebd",
+    "shortlisted_accords": [
+      "Ocean Breeze",
+      "Citrus Elixir",
+      "Oceanic Mist",
+      "Neroli Bloom",
+      "Peony Blush",
+      "Lily of the Valley",
+      "Bergamot Blush",
+      "Almond Milk"
+    ],
+    "recommendations": [
+      {
+        "pre_cart_item_id": "01a1e07f-2b0f-762e-b85a-ffb18291ac56",
+        "recommendation_rank": 1,
+        "is_default_selected": true,
+        "combo_name": "Effortless Elegance",
+        "description": "A composed and polished fragrance with a smooth, balanced elegance.",
+        "justification": "A composed and polished fragrance with a smooth, balanced elegance.",
+        "formula": [
+          {
+            "accord_id": "Neroli Bloom",
+            "accord_name": "Neroli Bloom",
+            "volume_ml": 4.5
+          },
+          {
+            "accord_id": "Bergamot Blush",
+            "accord_name": "Bergamot Blush",
+            "volume_ml": 3.0
+          },
+          {
+            "accord_id": "Oceanic Mist",
+            "accord_name": "Oceanic Mist",
+            "volume_ml": 2.5
+          }
+        ],
+        "selections": [
+          {
+            "cart_item_id": "01a1e07f-2b13-72ac-bbf0-b615a841125b",
+            "qty": 1,
+            "size": "100ml"
+          }
+        ],
+        "visual_family_id": "floral_fresh",
+        "image_url": "/static/perfumes/floral_fresh.png",
+        "match_score": 92,
+        "fragrance_family": "Floral Citrus",
+        "personality_tags": [
+          "elegant",
+          "sophisticated",
+          "approachable"
+        ]
+      },
+      {
+        "pre_cart_item_id": "01a1e07f-2b10-72eb-980b-dc7eb7c59a4e",
+        "recommendation_rank": 2,
+        "is_default_selected": false,
+        "combo_name": "Vibrant Charisma",
+        "description": "An energetic and lively fragrance with a sparkling, charismatic aura.",
+        "justification": "An energetic and lively fragrance with a sparkling, charismatic aura.",
+        "formula": [
+          {
+            "accord_id": "Citrus Elixir",
+            "accord_name": "Citrus Elixir",
+            "volume_ml": 4.0
+          },
+          {
+            "accord_id": "Ocean Breeze",
+            "accord_name": "Ocean Breeze",
+            "volume_ml": 3.5
+          },
+          {
+            "accord_id": "Peony Blush",
+            "accord_name": "Peony Blush",
+            "volume_ml": 2.5
+          }
+        ],
+        "selections": [],
+        "visual_family_id": "fresh_citrus",
+        "image_url": "/static/perfumes/fresh_citrus.png",
+        "match_score": 88,
+        "fragrance_family": "Citrus Floral",
+        "personality_tags": [
+          "charismatic",
+          "energetic",
+          "playful"
+        ]
+      },
+      {
+        "pre_cart_item_id": "01a1e07f-2b11-7a6c-a568-a92681c90fd6",
+        "recommendation_rank": 3,
+        "is_default_selected": false,
+        "combo_name": "Confident Ease",
+        "description": "A relaxed and smooth fragrance with a soft, gentle charm.",
+        "justification": "A relaxed and smooth fragrance with a soft, gentle charm.",
+        "formula": [
+          {
+            "accord_id": "Almond Milk",
+            "accord_name": "Almond Milk",
+            "volume_ml": 4.5
+          },
+          {
+            "accord_id": "Oceanic Mist",
+            "accord_name": "Oceanic Mist",
+            "volume_ml": 3.0
+          },
+          {
+            "accord_id": "Lily of the Valley",
+            "accord_name": "Lily of the Valley",
+            "volume_ml": 2.5
+          }
+        ],
+        "selections": [],
+        "visual_family_id": "floral_white",
+        "image_url": "/static/perfumes/floral_white.png",
+        "match_score": 84,
+        "fragrance_family": "Soft Floral",
+        "personality_tags": [
+          "calm",
+          "comforting",
+          "approachable"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Jegadeesan Kaushik",
+    "timestamp": "08/09/2026 11:29:10",
+    "session_id": "38b7de5c-0688-4937-9156-33ef2293237b",
+    "user_id": "4c506673-f7ac-4c57-929b-31df7eaa6113",
+    "shortlisted_accords": [
+      "Oceanic Mist",
+      "Ocean Breeze",
+      "Salted Caramel",
+      "Vanilla Dream",
+      "Bergamot Blush",
+      "Chocolate Creme",
+      "Citrus Elixir",
+      "Vetiver"
+    ],
+    "recommendations": [
+      {
+        "pre_cart_item_id": "01a1e085-cfd8-70e7-8215-0912e5a3ae03",
+        "recommendation_rank": 1,
+        "is_default_selected": true,
+        "combo_name": "Fresh Marine Clarity",
+        "description": "A refreshing marine fragrance with citrus brightness and a soft, airy finish.",
+        "justification": "A refreshing marine fragrance with citrus brightness and a soft, airy finish.",
+        "formula": [
+          {
+            "accord_id": "OceanBreeze",
+            "accord_name": "Ocean Breeze",
+            "volume_ml": 4.0
+          },
+          {
+            "accord_id": "CitrusElixir",
+            "accord_name": "Citrus Elixir",
+            "volume_ml": 3.0
+          },
+          {
+            "accord_id": "OceanicMist",
+            "accord_name": "Oceanic Mist",
+            "volume_ml": 3.0
+          }
+        ],
+        "selections": [
+          {
+            "cart_item_id": "01a1e085-cfdc-73e1-8c07-05e924c794e6",
+            "qty": 1,
+            "size": "100ml"
+          }
+        ],
+        "visual_family_id": "fresh_aquatic",
+        "image_url": "/static/perfumes/fresh_aquatic.png",
+        "match_score": 93,
+        "fragrance_family": "Fresh Marine",
+        "personality_tags": [
+          "fresh",
+          "approachable",
+          "energetic"
+        ]
+      },
+      {
+        "pre_cart_item_id": "01a1e085-cfd9-792b-960f-1e73c37f19c2",
+        "recommendation_rank": 2,
+        "is_default_selected": false,
+        "combo_name": "Warm Vanilla Comfort",
+        "description": "A comforting vanilla fragrance with a soft citrus lift and earthy grounding.",
+        "justification": "A comforting vanilla fragrance with a soft citrus lift and earthy grounding.",
+        "formula": [
+          {
+            "accord_id": "VanillaDream",
+            "accord_name": "Vanilla Dream",
+            "volume_ml": 5.0
+          },
+          {
+            "accord_id": "BergamotBlush",
+            "accord_name": "Bergamot Blush",
+            "volume_ml": 2.5
+          },
+          {
+            "accord_id": "Vetiver",
+            "accord_name": "Vetiver",
+            "volume_ml": 2.5
+          }
+        ],
+        "selections": [],
+        "visual_family_id": "amber_soft",
+        "image_url": "/static/perfumes/amber_soft.png",
+        "match_score": 88,
+        "fragrance_family": "Warm Vanilla",
+        "personality_tags": [
+          "warm",
+          "comforting",
+          "elegant"
+        ]
+      },
+      {
+        "pre_cart_item_id": "01a1e085-cfda-7a70-902c-ff7cbbdc384f",
+        "recommendation_rank": 3,
+        "is_default_selected": false,
+        "combo_name": "Polished Citrus Ease",
+        "description": "A polished citrus fragrance with watery softness and earthy grounding.",
+        "justification": "A polished citrus fragrance with watery softness and earthy grounding.",
+        "formula": [
+          {
+            "accord_id": "BergamotBlush",
+            "accord_name": "Bergamot Blush",
+            "volume_ml": 4.5
+          },
+          {
+            "accord_id": "OceanicMist",
+            "accord_name": "Oceanic Mist",
+            "volume_ml": 3.0
+          },
+          {
+            "accord_id": "Vetiver",
+            "accord_name": "Vetiver",
+            "volume_ml": 2.5
+          }
+        ],
+        "selections": [],
+        "visual_family_id": "fresh_citrus",
+        "image_url": "/static/perfumes/fresh_citrus.png",
+        "match_score": 83,
+        "fragrance_family": "Polished Citrus",
+        "personality_tags": [
+          "refined",
+          "calm",
+          "approachable"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Jibin",
+    "timestamp": "16/09/2026 16:16:25",
+    "session_id": "924bcf00-58f4-4821-9c39-6d4cb5bfb1b4",
+    "user_id": "ad0c92cb-fa97-4ac3-99a6-d5d19ffa8e8b",
+    "shortlisted_accords": [
+      "Coffee Rush",
+      "Vanilla Dream",
+      "Almond Milk",
+      "Cinnamon Pink",
+      "Amber Patchouli",
+      "Spiced Woods",
+      "Floral Mirage",
+      "Neroli Bloom"
+    ],
+    "recommendations": [
+      {
+        "pre_cart_item_id": "01a1e07f-ebef-7366-879d-7f6081fe841a",
+        "recommendation_rank": 1,
+        "is_default_selected": true,
+        "combo_name": "Vibrant Confidence",
+        "description": "A lively and dynamic fragrance with fresh neroli, expressive florals, and a smooth, airy texture.",
+        "justification": "A lively and dynamic fragrance with fresh neroli, expressive florals, and a smooth, airy texture.",
+        "formula": [
+          {
+            "accord_id": "Neroli Bloom",
+            "accord_name": "Neroli Bloom",
+            "volume_ml": 4.5
+          },
+          {
+            "accord_id": "Floral Mirage",
+            "accord_name": "Floral Mirage",
+            "volume_ml": 2.5
+          },
+          {
+            "accord_id": "Almond Milk",
+            "accord_name": "Almond Milk",
+            "volume_ml": 3.0
+          }
+        ],
+        "selections": [
+          {
+            "cart_item_id": "01a1e07f-ebf3-7f4e-9da7-b02ee3695aa7",
+            "qty": 1,
+            "size": "100ml"
+          }
+        ],
+        "visual_family_id": "floral_fresh",
+        "image_url": "/static/perfumes/floral_fresh.png",
+        "match_score": 93,
+        "fragrance_family": "floral_fresh",
+        "personality_tags": [
+          "confident",
+          "approachable",
+          "energetic"
+        ]
+      },
+      {
+        "pre_cart_item_id": "01a1e07f-ebf0-7678-8555-ab9006028b3c",
+        "recommendation_rank": 2,
+        "is_default_selected": false,
+        "combo_name": "Grounded Warmth",
+        "description": "A warm and comforting fragrance with amber, sweet vanilla, and a smooth, inviting texture.",
+        "justification": "A warm and comforting fragrance with amber, sweet vanilla, and a smooth, inviting texture.",
+        "formula": [
+          {
+            "accord_id": "Amber Patchouli",
+            "accord_name": "Amber Patchouli",
+            "volume_ml": 5.0
+          },
+          {
+            "accord_id": "Vanilla Dream",
+            "accord_name": "Vanilla Dream",
+            "volume_ml": 3.0
+          },
+          {
+            "accord_id": "Almond Milk",
+            "accord_name": "Almond Milk",
+            "volume_ml": 2.0
+          }
+        ],
+        "selections": [],
+        "visual_family_id": "amber_warm",
+        "image_url": "/static/perfumes/amber_warm.png",
+        "match_score": 88,
+        "fragrance_family": "amber_warm",
+        "personality_tags": [
+          "comforting",
+          "grounded",
+          "warm"
+        ]
+      },
+      {
+        "pre_cart_item_id": "01a1e07f-ebf1-7985-a6ea-c8806d3b45f9",
+        "recommendation_rank": 3,
+        "is_default_selected": false,
+        "combo_name": "Bold Freshness",
+        "description": "A crisp and invigorating fragrance with fresh neroli, spicy woods, and expressive florals.",
+        "justification": "A crisp and invigorating fragrance with fresh neroli, spicy woods, and expressive florals.",
+        "formula": [
+          {
+            "accord_id": "Neroli Bloom",
+            "accord_name": "Neroli Bloom",
+            "volume_ml": 4.0
+          },
+          {
+            "accord_id": "Spiced Woods",
+            "accord_name": "Spiced Woods",
+            "volume_ml": 3.5
+          },
+          {
+            "accord_id": "Floral Mirage",
+            "accord_name": "Floral Mirage",
+            "volume_ml": 2.5
+          }
+        ],
+        "selections": [],
+        "visual_family_id": "fresh_citrus",
+        "image_url": "/static/perfumes/fresh_citrus.png",
+        "match_score": 83,
+        "fragrance_family": "fresh_citrus",
+        "personality_tags": [
+          "bold",
+          "fresh",
+          "modern"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Prajwal",
+    "timestamp": "19/09/2026 19:24:36",
+    "session_id": "eae75907-872b-4dd5-aea9-412a93d928a8",
+    "user_id": "f8a05ec2-3efc-4725-8d7a-314f91baddad",
+    "shortlisted_accords": [
+      "Almond Milk",
+      "Frangipani",
+      "Peony Blush",
+      "Floral Mirage",
+      "Gardenia Dream",
+      "Neroli Bloom",
+      "Rose and Dew",
+      "Jasmine Classic"
+    ],
+    "recommendations": [
+      {
+        "pre_cart_item_id": "01a1e086-3356-7d24-b52f-04e7ea3441fe",
+        "recommendation_rank": 1,
+        "is_default_selected": true,
+        "combo_name": "Vibrant Ease",
+        "description": "A lively and energetic fragrance with a smooth, airy texture that enhances your vibrant presence.",
+        "justification": "A lively and energetic fragrance with a smooth, airy texture that enhances your vibrant presence.",
+        "formula": [
+          {
+            "accord_id": "Peony Blush",
+            "accord_name": "Peony Blush",
+            "volume_ml": 4.5
+          },
+          {
+            "accord_id": "Almond Milk",
+            "accord_name": "Almond Milk",
+            "volume_ml": 3.0
+          },
+          {
+            "accord_id": "Neroli Bloom",
+            "accord_name": "Neroli Bloom",
+            "volume_ml": 2.5
+          }
+        ],
+        "selections": [
+          {
+            "cart_item_id": "01a1e086-335a-728f-a0d9-240f0b48102d",
+            "qty": 1,
+            "size": "100ml"
+          }
+        ],
+        "visual_family_id": "floral_fresh",
+        "image_url": "/static/perfumes/floral_fresh.png",
+        "match_score": 92,
+        "fragrance_family": "floral_fresh",
+        "personality_tags": [
+          "energetic",
+          "approachable",
+          "fresh"
+        ]
+      },
+      {
+        "pre_cart_item_id": "01a1e086-3357-7425-92ef-b77ccdd387b5",
+        "recommendation_rank": 2,
+        "is_default_selected": false,
+        "combo_name": "Composed Charisma",
+        "description": "A calm and polished fragrance with gradual warmth and depth, enhancing your composed demeanor.",
+        "justification": "A calm and polished fragrance with gradual warmth and depth, enhancing your composed demeanor.",
+        "formula": [
+          {
+            "accord_id": "Floral Mirage",
+            "accord_name": "Floral Mirage",
+            "volume_ml": 4.0
+          },
+          {
+            "accord_id": "Frangipani",
+            "accord_name": "Frangipani",
+            "volume_ml": 3.5
+          },
+          {
+            "accord_id": "Almond Milk",
+            "accord_name": "Almond Milk",
+            "volume_ml": 2.5
+          }
+        ],
+        "selections": [],
+        "visual_family_id": "floral_white",
+        "image_url": "/static/perfumes/floral_white.png",
+        "match_score": 88,
+        "fragrance_family": "floral_white",
+        "personality_tags": [
+          "sophisticated",
+          "calm",
+          "refined"
+        ]
+      },
+      {
+        "pre_cart_item_id": "01a1e086-3358-752f-8d87-e5282055a840",
+        "recommendation_rank": 3,
+        "is_default_selected": false,
+        "combo_name": "Inviting Freshness",
+        "description": "A fresh and inviting fragrance with a crisp, clear texture that highlights your approachable presence.",
+        "justification": "A fresh and inviting fragrance with a crisp, clear texture that highlights your approachable presence.",
+        "formula": [
+          {
+            "accord_id": "Neroli Bloom",
+            "accord_name": "Neroli Bloom",
+            "volume_ml": 4.0
+          },
+          {
+            "accord_id": "Gardenia Dream",
+            "accord_name": "Gardenia Dream",
+            "volume_ml": 3.0
+          },
+          {
+            "accord_id": "Rose and Dew",
+            "accord_name": "Rose and Dew",
+            "volume_ml": 3.0
+          }
+        ],
+        "selections": [],
+        "visual_family_id": "fresh_floral",
+        "image_url": "/static/perfumes/fresh_floral.png",
+        "match_score": 83,
+        "fragrance_family": "fresh_floral",
+        "personality_tags": [
+          "clean",
+          "approachable",
+          "modern"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "elsa",
+    "timestamp": "20/09/2026 13:50:17",
+    "session_id": "3ce71db2-0cd1-4c43-8649-f9031cd8af59",
+    "user_id": "332b7682-7362-4cc1-af26-30163a1c8f9b",
+    "shortlisted_accords": [
+      "Vanilla Dream",
+      "Frangipani",
+      "Floral Mirage",
+      "Cinnamon Pink",
+      "Almond Milk",
+      "Jasmine Classic",
+      "Peony Blush",
+      "Gardenia Dream"
+    ],
+    "recommendations": [
+      {
+        "pre_cart_item_id": "01a1e080-b030-7d66-be63-6a1a32659c2b",
+        "recommendation_rank": 1,
+        "is_default_selected": true,
+        "combo_name": "Romantic Embrace",
+        "description": "A warm and inviting fragrance with creamy vanilla, soft almond, and a hint of floral romance.",
+        "justification": "A warm and inviting fragrance with creamy vanilla, soft almond, and a hint of floral romance.",
+        "formula": [
+          {
+            "accord_id": "Vanilla Dream",
+            "accord_name": "Vanilla Dream",
+            "volume_ml": 4.5
+          },
+          {
+            "accord_id": "Almond Milk",
+            "accord_name": "Almond Milk",
+            "volume_ml": 3.0
+          },
+          {
+            "accord_id": "Frangipani",
+            "accord_name": "Frangipani",
+            "volume_ml": 2.5
+          }
+        ],
+        "selections": [
+          {
+            "cart_item_id": "01a1e080-b034-790a-9e20-a606c5ff39f1",
+            "qty": 1,
+            "size": "100ml"
+          }
+        ],
+        "visual_family_id": "amber_soft",
+        "image_url": "/static/perfumes/amber_soft.png",
+        "match_score": 92,
+        "fragrance_family": "amber_soft",
+        "personality_tags": [
+          "romantic",
+          "comforting",
+          "approachable"
+        ]
+      },
+      {
+        "pre_cart_item_id": "01a1e080-b031-7197-b088-4d274a0c0224",
+        "recommendation_rank": 2,
+        "is_default_selected": false,
+        "combo_name": "Mystic Allure",
+        "description": "An intriguing blend of floral mystery, spicy depth, and fresh floral bridges.",
+        "justification": "An intriguing blend of floral mystery, spicy depth, and fresh floral bridges.",
+        "formula": [
+          {
+            "accord_id": "Floral Mirage",
+            "accord_name": "Floral Mirage",
+            "volume_ml": 4.0
+          },
+          {
+            "accord_id": "Cinnamon Pink",
+            "accord_name": "Cinnamon Pink",
+            "volume_ml": 3.5
+          },
+          {
+            "accord_id": "Peony Blush",
+            "accord_name": "Peony Blush",
+            "volume_ml": 2.5
+          }
+        ],
+        "selections": [],
+        "visual_family_id": "floral_fresh",
+        "image_url": "/static/perfumes/floral_fresh.png",
+        "match_score": 88,
+        "fragrance_family": "floral_fresh",
+        "personality_tags": [
+          "mysterious",
+          "charismatic",
+          "sophisticated"
+        ]
+      },
+      {
+        "pre_cart_item_id": "01a1e080-b032-72fb-accd-326469bf222c",
+        "recommendation_rank": 3,
+        "is_default_selected": false,
+        "combo_name": "Cheerful Breeze",
+        "description": "A light-hearted and uplifting fragrance with airy peony, creamy almond, and fresh gardenia.",
+        "justification": "A light-hearted and uplifting fragrance with airy peony, creamy almond, and fresh gardenia.",
+        "formula": [
+          {
+            "accord_id": "Peony Blush",
+            "accord_name": "Peony Blush",
+            "volume_ml": 4.5
+          },
+          {
+            "accord_id": "Almond Milk",
+            "accord_name": "Almond Milk",
+            "volume_ml": 3.0
+          },
+          {
+            "accord_id": "Gardenia Dream",
+            "accord_name": "Gardenia Dream",
+            "volume_ml": 2.5
+          }
+        ],
+        "selections": [],
+        "visual_family_id": "floral_fresh",
+        "image_url": "/static/perfumes/floral_fresh.png",
+        "match_score": 84,
+        "fragrance_family": "floral_fresh",
+        "personality_tags": [
+          "playful",
+          "fresh",
+          "optimistic"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Anita Joshi",
+    "timestamp": "30/10/2026 23:25:00",
+    "session_id": "91931b18-66b5-493e-a931-5ab953dd8a78",
+    "user_id": "91801d54-7bd7-4f1a-84ec-c499f90858e5",
+    "shortlisted_accords": [
+      "Vetiver",
+      "Bergamot Blush",
+      "Peony Blush",
+      "Citrus Elixir",
+      "Ocean Breeze",
+      "Rose and Dew",
+      "Oceanic Mist",
+      "Frangipani"
+    ],
+    "recommendations": [
+      {
+        "pre_cart_item_id": "01a1e081-12ae-7ede-a00b-7d353bd5c6a9",
+        "recommendation_rank": 1,
+        "is_default_selected": true,
+        "combo_name": "Polished Warmth",
+        "description": "A polished and composed fragrance with inviting warmth and smooth transitions.",
+        "justification": "A polished and composed fragrance with inviting warmth and smooth transitions.",
+        "formula": [
+          {
+            "accord_id": "Frangipani",
+            "accord_name": "Frangipani",
+            "volume_ml": 4.5
+          },
+          {
+            "accord_id": "Bergamot Blush",
+            "accord_name": "Bergamot Blush",
+            "volume_ml": 3.0
+          },
+          {
+            "accord_id": "Oceanic Mist",
+            "accord_name": "Oceanic Mist",
+            "volume_ml": 2.5
+          }
+        ],
+        "selections": [
+          {
+            "cart_item_id": "01a1e081-12b2-7015-9cd7-a4716d69d793",
+            "qty": 1,
+            "size": "100ml"
+          }
+        ],
+        "visual_family_id": "amber_soft",
+        "image_url": "/static/perfumes/amber_soft.png",
+        "match_score": 92,
+        "fragrance_family": "Amber Floral",
+        "personality_tags": [
+          "professional",
+          "approachable",
+          "elegant"
+        ]
+      },
+      {
+        "pre_cart_item_id": "01a1e081-12af-7d4e-a597-84ff5c4838b9",
+        "recommendation_rank": 2,
+        "is_default_selected": false,
+        "combo_name": "Vibrant Expression",
+        "description": "A lively and energetic fragrance that enhances expressiveness with smooth transitions.",
+        "justification": "A lively and energetic fragrance that enhances expressiveness with smooth transitions.",
+        "formula": [
+          {
+            "accord_id": "Citrus Elixir",
+            "accord_name": "Citrus Elixir",
+            "volume_ml": 4.0
+          },
+          {
+            "accord_id": "Ocean Breeze",
+            "accord_name": "Ocean Breeze",
+            "volume_ml": 3.5
+          },
+          {
+            "accord_id": "Peony Blush",
+            "accord_name": "Peony Blush",
+            "volume_ml": 2.5
+          }
+        ],
+        "selections": [],
+        "visual_family_id": "fresh_citrus",
+        "image_url": "/static/perfumes/fresh_citrus.png",
+        "match_score": 88,
+        "fragrance_family": "Fresh Citrus",
+        "personality_tags": [
+          "energetic",
+          "confident",
+          "creative"
+        ]
+      },
+      {
+        "pre_cart_item_id": "01a1e081-12b0-7370-90ff-b977168cdb3a",
+        "recommendation_rank": 3,
+        "is_default_selected": false,
+        "combo_name": "Approachable Elegance",
+        "description": "An inviting and elegant fragrance with a soft, layered texture and sophisticated warmth.",
+        "justification": "An inviting and elegant fragrance with a soft, layered texture and sophisticated warmth.",
+        "formula": [
+          {
+            "accord_id": "Rose and Dew",
+            "accord_name": "Rose and Dew",
+            "volume_ml": 4.0
+          },
+          {
+            "accord_id": "Vetiver",
+            "accord_name": "Vetiver",
+            "volume_ml": 3.0
+          },
+          {
+            "accord_id": "Frangipani",
+            "accord_name": "Frangipani",
+            "volume_ml": 3.0
+          }
+        ],
+        "selections": [],
+        "visual_family_id": "floral_fresh",
+        "image_url": "/static/perfumes/floral_fresh.png",
+        "match_score": 83,
+        "fragrance_family": "Floral Woody",
+        "personality_tags": [
+          "approachable",
+          "sophisticated",
+          "warm"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Premchand",
+    "timestamp": "30/10/2026 23:30:33",
+    "session_id": "8590f488-327c-4334-a2a1-e221d6ded08c",
+    "user_id": "a2509b1f-dc78-45b2-8d7d-e8ddb498ec61",
+    "shortlisted_accords": [
+      "Spiced Woods",
+      "Coffee Rush",
+      "Pepper Pout",
+      "Cinnamon Pink",
+      "Amber Patchouli",
+      "Ombre Noir",
+      "Vanilla Dream",
+      "Earthbound"
+    ],
+    "recommendations": [
+      {
+        "pre_cart_item_id": "01a1e081-75be-7e87-8ae6-736c94b093e1",
+        "recommendation_rank": 1,
+        "is_default_selected": true,
+        "combo_name": "Dynamic Boldness",
+        "description": "A vibrant and energetic fragrance with a bold, confident presence.",
+        "justification": "A vibrant and energetic fragrance with a bold, confident presence.",
+        "formula": [
+          {
+            "accord_id": "Ombre Noir",
+            "accord_name": "Ombre Noir",
+            "volume_ml": 4.0
+          },
+          {
+            "accord_id": "Spiced Woods",
+            "accord_name": "Spiced Woods",
+            "volume_ml": 3.5
+          },
+          {
+            "accord_id": "Vanilla Dream",
+            "accord_name": "Vanilla Dream",
+            "volume_ml": 2.5
+          }
+        ],
+        "selections": [
+          {
+            "cart_item_id": "01a1e081-75c2-71f1-801d-55a303857094",
+            "qty": 1,
+            "size": "100ml"
+          }
+        ],
+        "visual_family_id": "woody_spicy",
+        "image_url": "/static/perfumes/woody_spicy.png",
+        "match_score": 92,
+        "fragrance_family": "Woody Floral",
+        "personality_tags": [
+          "bold",
+          "confident",
+          "energetic"
+        ]
+      },
+      {
+        "pre_cart_item_id": "01a1e081-75bf-7e66-9e28-e9c8f57307f6",
+        "recommendation_rank": 2,
+        "is_default_selected": false,
+        "combo_name": "Playful Warmth",
+        "description": "An inviting and warm fragrance with a playful undertone.",
+        "justification": "An inviting and warm fragrance with a playful undertone.",
+        "formula": [
+          {
+            "accord_id": "Vanilla Dream",
+            "accord_name": "Vanilla Dream",
+            "volume_ml": 4.5
+          },
+          {
+            "accord_id": "Amber Patchouli",
+            "accord_name": "Amber Patchouli",
+            "volume_ml": 3.0
+          },
+          {
+            "accord_id": "Spiced Woods",
+            "accord_name": "Spiced Woods",
+            "volume_ml": 2.5
+          }
+        ],
+        "selections": [],
+        "visual_family_id": "amber_warm",
+        "image_url": "/static/perfumes/amber_warm.png",
+        "match_score": 88,
+        "fragrance_family": "Gourmand Woody",
+        "personality_tags": [
+          "warm",
+          "approachable",
+          "playful"
+        ]
+      },
+      {
+        "pre_cart_item_id": "01a1e081-75c0-7d47-9104-6c842d01867d",
+        "recommendation_rank": 3,
+        "is_default_selected": false,
+        "combo_name": "Mature Expressiveness",
+        "description": "A sophisticated and expressive fragrance with rich, layered depth.",
+        "justification": "A sophisticated and expressive fragrance with rich, layered depth.",
+        "formula": [
+          {
+            "accord_id": "Amber Patchouli",
+            "accord_name": "Amber Patchouli",
+            "volume_ml": 4.0
+          },
+          {
+            "accord_id": "Ombre Noir",
+            "accord_name": "Ombre Noir",
+            "volume_ml": 3.0
+          },
+          {
+            "accord_id": "Spiced Woods",
+            "accord_name": "Spiced Woods",
+            "volume_ml": 3.0
+          }
+        ],
+        "selections": [],
+        "visual_family_id": "amber_resin",
+        "image_url": "/static/perfumes/amber_resin.png",
+        "match_score": 84,
+        "fragrance_family": "Amber Woody",
+        "personality_tags": [
+          "sophisticated",
+          "elegant",
+          "mysterious"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Criss",
+    "timestamp": "14/11/2026 21:48:50",
+    "session_id": "5c74ba08-959b-4426-83b9-5beff9eb7515",
+    "user_id": "f436c108-8dff-47fe-9acd-cd4bbf86a1e3",
+    "shortlisted_accords": [
+      "Vetiver",
+      "Chocolate Creme",
+      "Salted Caramel",
+      "Cinnamon Pink",
+      "Earthbound",
+      "Spiced Woods",
+      "Amber Patchouli"
+    ],
+    "recommendations": [
+      {
+        "pre_cart_item_id": "01a1e081-d3bf-7e55-a159-66cd9596493b",
+        "recommendation_rank": 1,
+        "is_default_selected": true,
+        "combo_name": "Polished Simplicity",
+        "description": "A composed and polished fragrance with a smooth, grounded identity and subtle warmth.",
+        "justification": "A composed and polished fragrance with a smooth, grounded identity and subtle warmth.",
+        "formula": [
+          {
+            "accord_id": "Vetiver",
+            "accord_name": "Vetiver",
+            "volume_ml": 4.5
+          },
+          {
+            "accord_id": "Earthbound",
+            "accord_name": "Earthbound",
+            "volume_ml": 3.0
+          },
+          {
+            "accord_id": "Spiced Woods",
+            "accord_name": "Spiced Woods",
+            "volume_ml": 2.5
+          }
+        ],
+        "selections": [
+          {
+            "cart_item_id": "01a1e081-d3c3-7031-8b22-5d9b648447be",
+            "qty": 1,
+            "size": "100ml"
+          }
+        ],
+        "visual_family_id": "woody_luxury",
+        "image_url": "/static/perfumes/woody_luxury.png",
+        "match_score": 92,
+        "fragrance_family": "Woody",
+        "personality_tags": [
+          "elegant",
+          "professional",
+          "approachable"
+        ]
+      },
+      {
+        "pre_cart_item_id": "01a1e081-d3c0-7033-84b5-474d5f0e52a1",
+        "recommendation_rank": 2,
+        "is_default_selected": false,
+        "combo_name": "Energetic Warmth",
+        "description": "A lively and inviting fragrance with warm, rich layers and playful energy.",
+        "justification": "A lively and inviting fragrance with warm, rich layers and playful energy.",
+        "formula": [
+          {
+            "accord_id": "Amber Patchouli",
+            "accord_name": "Amber Patchouli",
+            "volume_ml": 4.0
+          },
+          {
+            "accord_id": "Spiced Woods",
+            "accord_name": "Spiced Woods",
+            "volume_ml": 3.5
+          },
+          {
+            "accord_id": "Cinnamon Pink",
+            "accord_name": "Cinnamon Pink",
+            "volume_ml": 2.5
+          }
+        ],
+        "selections": [],
+        "visual_family_id": "amber_warm",
+        "image_url": "/static/perfumes/amber_warm.png",
+        "match_score": 88,
+        "fragrance_family": "Amber",
+        "personality_tags": [
+          "energetic",
+          "warm",
+          "playful"
+        ]
+      },
+      {
+        "pre_cart_item_id": "01a1e081-d3c1-74ea-a269-55df4e5ff1ac",
+        "recommendation_rank": 3,
+        "is_default_selected": false,
+        "combo_name": "Subtle Confidence",
+        "description": "A subtle and empowering fragrance with a smooth, airy presence and grounded stability.",
+        "justification": "A subtle and empowering fragrance with a smooth, airy presence and grounded stability.",
+        "formula": [
+          {
+            "accord_id": "Spiced Woods",
+            "accord_name": "Spiced Woods",
+            "volume_ml": 3.5
+          },
+          {
+            "accord_id": "Vetiver",
+            "accord_name": "Vetiver",
+            "volume_ml": 3.5
+          },
+          {
+            "accord_id": "Earthbound",
+            "accord_name": "Earthbound",
+            "volume_ml": 3.0
+          }
+        ],
+        "selections": [],
+        "visual_family_id": "woody_spicy",
+        "image_url": "/static/perfumes/woody_spicy.png",
+        "match_score": 84,
+        "fragrance_family": "Woody",
+        "personality_tags": [
+          "confident",
+          "approachable",
+          "refined"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Pct",
+    "timestamp": "14/11/2026 21:49:34",
+    "session_id": "c6dc268e-0417-4225-84e8-9183bad12abc",
+    "user_id": "803ef280-1529-4734-b820-038a87aecb86",
+    "shortlisted_accords": [
+      "Jasmine Classic",
+      "Gardenia Dream",
+      "Spiced Woods",
+      "Pepper Pout",
+      "Peony Blush",
+      "Earthbound",
+      "Rose and Dew",
+      "Frangipani"
+    ],
+    "recommendations": [
+      {
+        "pre_cart_item_id": "01a1e082-32a2-721f-9ffc-62db5903b74b",
+        "recommendation_rank": 1,
+        "is_default_selected": true,
+        "combo_name": "Confident Elegance",
+        "description": "A polished and professional fragrance with a smooth, sophisticated floral heart and a touch of warm woods.",
+        "justification": "A polished and professional fragrance with a smooth, sophisticated floral heart and a touch of warm woods.",
+        "formula": [
+          {
+            "accord_id": "Gardenia Dream",
+            "accord_name": "Gardenia Dream",
+            "volume_ml": 4.5
+          },
+          {
+            "accord_id": "Rose and Dew",
+            "accord_name": "Rose and Dew",
+            "volume_ml": 3.0
+          },
+          {
+            "accord_id": "Spiced Woods",
+            "accord_name": "Spiced Woods",
+            "volume_ml": 2.5
+          }
+        ],
+        "selections": [
+          {
+            "cart_item_id": "01a1e082-32a6-7ed5-b2ce-13ec443bd597",
+            "qty": 1,
+            "size": "100ml"
+          }
+        ],
+        "visual_family_id": "floral_white",
+        "image_url": "/static/perfumes/floral_white.png",
+        "match_score": 92,
+        "fragrance_family": "Floral Woody",
+        "personality_tags": [
+          "confident",
+          "elegant",
+          "professional"
+        ]
+      },
+      {
+        "pre_cart_item_id": "01a1e082-32a3-717c-b206-82d835920a4a",
+        "recommendation_rank": 2,
+        "is_default_selected": false,
+        "combo_name": "Playful Sophistication",
+        "description": "A lively and engaging fragrance with vibrant florals and a sophisticated earthy base.",
+        "justification": "A lively and engaging fragrance with vibrant florals and a sophisticated earthy base.",
+        "formula": [
+          {
+            "accord_id": "Peony Blush",
+            "accord_name": "Peony Blush",
+            "volume_ml": 4.0
+          },
+          {
+            "accord_id": "Jasmine Classic",
+            "accord_name": "Jasmine Classic",
+            "volume_ml": 3.5
+          },
+          {
+            "accord_id": "Earthbound",
+            "accord_name": "Earthbound",
+            "volume_ml": 2.5
+          }
+        ],
+        "selections": [],
+        "visual_family_id": "floral_fresh",
+        "image_url": "/static/perfumes/floral_fresh.png",
+        "match_score": 88,
+        "fragrance_family": "Floral Earthy",
+        "personality_tags": [
+          "playful",
+          "sophisticated",
+          "creative"
+        ]
+      },
+      {
+        "pre_cart_item_id": "01a1e082-32a4-72e6-9fa1-411fcebf8fa8",
+        "recommendation_rank": 3,
+        "is_default_selected": false,
+        "combo_name": "Warm Charisma",
+        "description": "A warm and inviting fragrance with rich tropical florals and gentle woody richness.",
+        "justification": "A warm and inviting fragrance with rich tropical florals and gentle woody richness.",
+        "formula": [
+          {
+            "accord_id": "Frangipani",
+            "accord_name": "Frangipani",
+            "volume_ml": 4.5
+          },
+          {
+            "accord_id": "Gardenia Dream",
+            "accord_name": "Gardenia Dream",
+            "volume_ml": 3.0
+          },
+          {
+            "accord_id": "Spiced Woods",
+            "accord_name": "Spiced Woods",
+            "volume_ml": 2.5
+          }
+        ],
+        "selections": [],
+        "visual_family_id": "amber_warm",
+        "image_url": "/static/perfumes/amber_warm.png",
+        "match_score": 85,
+        "fragrance_family": "Floral Woody",
+        "personality_tags": [
+          "warm",
+          "charismatic",
+          "comforting"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Nandish",
+    "timestamp": "14/11/2026 21:50:40",
+    "session_id": "eb22184f-ca6b-470d-aa4d-ffee93859a9e",
+    "user_id": "0e00ed04-d094-4298-b3c0-04d12eee20bf",
+    "shortlisted_accords": [
+      "Vetiver",
+      "Citrus Elixir",
+      "Earthbound",
+      "Bergamot Blush",
+      "Spiced Woods",
+      "Ocean Breeze",
+      "Oceanic Mist",
+      "Pepper Pout"
+    ],
+    "recommendations": [
+      {
+        "pre_cart_item_id": "01a1e082-a739-7f17-ae61-6e5e3bc5ff01",
+        "recommendation_rank": 1,
+        "is_default_selected": true,
+        "combo_name": "Polished Command",
+        "description": "A composed and smooth fragrance exuding confident authority with a warm, inviting touch.",
+        "justification": "A composed and smooth fragrance exuding confident authority with a warm, inviting touch.",
+        "formula": [
+          {
+            "accord_id": "Vetiver",
+            "accord_name": "Vetiver",
+            "volume_ml": 4.5
+          },
+          {
+            "accord_id": "Bergamot Blush",
+            "accord_name": "Bergamot Blush",
+            "volume_ml": 3.0
+          },
+          {
+            "accord_id": "Spiced Woods",
+            "accord_name": "Spiced Woods",
+            "volume_ml": 2.5
+          }
+        ],
+        "selections": [
+          {
+            "cart_item_id": "01a1e082-a73d-774c-a814-23ee940fcd94",
+            "qty": 1,
+            "size": "100ml"
+          }
+        ],
+        "visual_family_id": "woody_luxury",
+        "image_url": "/static/perfumes/woody_luxury.png",
+        "match_score": 92,
+        "fragrance_family": "woody_luxury",
+        "personality_tags": [
+          "confident",
+          "professional",
+          "approachable"
+        ]
+      },
+      {
+        "pre_cart_item_id": "01a1e082-a73a-7b5c-92f0-a0ad6d6c91c7",
+        "recommendation_rank": 2,
+        "is_default_selected": false,
+        "combo_name": "Warm Charisma",
+        "description": "A warm and inviting fragrance that envelops with charm and lively energy.",
+        "justification": "A warm and inviting fragrance that envelops with charm and lively energy.",
+        "formula": [
+          {
+            "accord_id": "Spiced Woods",
+            "accord_name": "Spiced Woods",
+            "volume_ml": 4.0
+          },
+          {
+            "accord_id": "Oceanic Mist",
+            "accord_name": "Oceanic Mist",
+            "volume_ml": 3.5
+          },
+          {
+            "accord_id": "Citrus Elixir",
+            "accord_name": "Citrus Elixir",
+            "volume_ml": 2.5
+          }
+        ],
+        "selections": [],
+        "visual_family_id": "amber_soft",
+        "image_url": "/static/perfumes/amber_soft.png",
+        "match_score": 88,
+        "fragrance_family": "amber_soft",
+        "personality_tags": [
+          "charismatic",
+          "warm",
+          "approachable"
+        ]
+      },
+      {
+        "pre_cart_item_id": "01a1e082-a73b-7b1b-809d-0a9adcb5e84e",
+        "recommendation_rank": 3,
+        "is_default_selected": false,
+        "combo_name": "Vibrant Sophistication",
+        "description": "A crisp and clear fragrance balancing vibrant energy with polished sophistication.",
+        "justification": "A crisp and clear fragrance balancing vibrant energy with polished sophistication.",
+        "formula": [
+          {
+            "accord_id": "Citrus Elixir",
+            "accord_name": "Citrus Elixir",
+            "volume_ml": 4.0
+          },
+          {
+            "accord_id": "Ocean Breeze",
+            "accord_name": "Ocean Breeze",
+            "volume_ml": 3.5
+          },
+          {
+            "accord_id": "Bergamot Blush",
+            "accord_name": "Bergamot Blush",
+            "volume_ml": 2.5
+          }
+        ],
+        "selections": [],
+        "visual_family_id": "fresh_citrus",
+        "image_url": "/static/perfumes/fresh_citrus.png",
+        "match_score": 85,
+        "fragrance_family": "fresh_citrus",
+        "personality_tags": [
+          "sophisticated",
+          "energetic",
+          "modern"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Hemanth Somanna",
+    "timestamp": "14/11/2026 22:00:35",
+    "session_id": "7312c13e-4b93-414b-8541-bf76937a8135",
+    "user_id": "c5ff626a-2a45-4105-aab2-1a26094ea60e",
+    "shortlisted_accords": [
+      "Ocean Breeze",
+      "Oceanic Mist",
+      "Citrus Elixir",
+      "Rose and Dew",
+      "Peony Blush",
+      "Bergamot Blush",
+      "Frangipani",
+      "Gardenia Dream"
+    ],
+    "recommendations": [
+      {
+        "pre_cart_item_id": "01a1e083-10b6-7fc2-8bca-1b99bcc34995",
+        "recommendation_rank": 1,
+        "is_default_selected": true,
+        "combo_name": "Energizing Simplicity",
+        "description": "A clean and lively fragrance with a polished citrus core, supported by airy marine notes.",
+        "justification": "A clean and lively fragrance with a polished citrus core, supported by airy marine notes.",
+        "formula": [
+          {
+            "accord_id": "Citrus Elixir",
+            "accord_name": "Citrus Elixir",
+            "volume_ml": 4.5
+          },
+          {
+            "accord_id": "Ocean Breeze",
+            "accord_name": "Ocean Breeze",
+            "volume_ml": 3.0
+          },
+          {
+            "accord_id": "Oceanic Mist",
+            "accord_name": "Oceanic Mist",
+            "volume_ml": 2.5
+          }
+        ],
+        "selections": [
+          {
+            "cart_item_id": "01a1e083-10ba-743e-9664-5e71fe6d5da8",
+            "qty": 1,
+            "size": "100ml"
+          }
+        ],
+        "visual_family_id": "fresh_citrus",
+        "image_url": "/static/perfumes/fresh_citrus.png",
+        "match_score": 92,
+        "fragrance_family": "Fresh Citrus",
+        "personality_tags": [
+          "fresh",
+          "approachable",
+          "energetic"
+        ]
+      },
+      {
+        "pre_cart_item_id": "01a1e083-10b7-7780-9ffe-1156a8f7cab7",
+        "recommendation_rank": 2,
+        "is_default_selected": false,
+        "combo_name": "Warm Invigoration",
+        "description": "A warm and inviting fragrance with a tropical floral core, balanced by refreshing citrus.",
+        "justification": "A warm and inviting fragrance with a tropical floral core, balanced by refreshing citrus.",
+        "formula": [
+          {
+            "accord_id": "Frangipani",
+            "accord_name": "Frangipani",
+            "volume_ml": 4.0
+          },
+          {
+            "accord_id": "Bergamot Blush",
+            "accord_name": "Bergamot Blush",
+            "volume_ml": 3.5
+          },
+          {
+            "accord_id": "Citrus Elixir",
+            "accord_name": "Citrus Elixir",
+            "volume_ml": 2.5
+          }
+        ],
+        "selections": [],
+        "visual_family_id": "floral_fruity",
+        "image_url": "/static/perfumes/floral_fruity.png",
+        "match_score": 88,
+        "fragrance_family": "Floral Fruity",
+        "personality_tags": [
+          "warm",
+          "approachable",
+          "sophisticated"
+        ]
+      },
+      {
+        "pre_cart_item_id": "01a1e083-10b8-760e-95a0-8c9fe095207d",
+        "recommendation_rank": 3,
+        "is_default_selected": false,
+        "combo_name": "Playful Dependability",
+        "description": "A lively and refreshing fragrance with a soft floral core, enhanced by crisp citrus notes.",
+        "justification": "A lively and refreshing fragrance with a soft floral core, enhanced by crisp citrus notes.",
+        "formula": [
+          {
+            "accord_id": "Peony Blush",
+            "accord_name": "Peony Blush",
+            "volume_ml": 4.5
+          },
+          {
+            "accord_id": "Oceanic Mist",
+            "accord_name": "Oceanic Mist",
+            "volume_ml": 3.0
+          },
+          {
+            "accord_id": "Bergamot Blush",
+            "accord_name": "Bergamot Blush",
+            "volume_ml": 2.5
+          }
+        ],
+        "selections": [],
+        "visual_family_id": "floral_fresh",
+        "image_url": "/static/perfumes/floral_fresh.png",
+        "match_score": 85,
+        "fragrance_family": "Floral Fresh",
+        "personality_tags": [
+          "playful",
+          "grounded",
+          "fresh"
+        ]
+      }
+    ]
+  }
+]

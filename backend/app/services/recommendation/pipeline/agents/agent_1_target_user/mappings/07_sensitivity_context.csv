@@ -1,0 +1,11 @@
+﻿sensitivity,value,agent_context
+migraine,true,"The wearer reports migraine sensitivity. Treat fragrance intensity and potential olfactory overload as a constraint, but do not assume specific notes or materials will trigger or prevent symptoms."
+migraine,false,No migraine-related sensitivity was reported.
+respiratory_irritation,true,The wearer reports respiratory irritation associated with fragrance exposure. Treat intensity as a constraint and do not make medical or safety guarantees.
+respiratory_irritation,false,No respiratory-irritation concern was reported.
+skin_sensitivity,true,"The wearer reports skin sensitivity. Preserve this as a formulation and safety consideration, but do not infer ingredient safety from the perfume profile alone."
+skin_sensitivity,false,No skin-sensitivity concern was reported.
+body_odour_amplification,true,The wearer reports concern that fragrance may interact unfavourably with body odour. Preserve this as a wearer-specific compatibility consideration rather than assuming a universal scent effect.
+body_odour_amplification,false,No body-odour interaction concern was reported.
+strong_intense_smells,true,The wearer reports sensitivity to strong or intense smells. Avoid directions that depend on an overpowering or highly forceful presence.
+strong_intense_smells,false,No sensitivity to strong or intense smells was reported.

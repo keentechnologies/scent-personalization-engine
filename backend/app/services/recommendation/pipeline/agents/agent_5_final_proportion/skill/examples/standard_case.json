@@ -1,0 +1,77 @@
+{
+  "request_id": "req_example_001",
+  "recommendations": [
+    {
+      "id": "rec_01",
+      "rank": 1,
+      "accord_1_nm": "Vetiver",
+      "accord_1_role": "core",
+      "accord_1_ml": 4.6,
+      "accord_2_nm": "BergamotBlush",
+      "accord_2_role": "support",
+      "accord_2_ml": 3.25,
+      "accord_3_nm": "AlmondMilk",
+      "accord_3_role": "modifier",
+      "accord_3_ml": 2.15,
+      "total_accord_ml": 10.0,
+      "match_score": 94,
+      "name": "Quiet Tailored Woods",
+      "short_description": "Dry, polished and composed with a softer, more approachable finish.",
+      "fragrance_family": "Refined Fresh Woods",
+      "visual_family_id": "fresh_woody",
+      "personality_tags": [
+        "confident",
+        "professional",
+        "refined"
+      ]
+    },
+    {
+      "id": "rec_02",
+      "rank": 2,
+      "accord_1_nm": "RoseandDew",
+      "accord_1_role": "core",
+      "accord_1_ml": 4.2,
+      "accord_2_nm": "NeroliBloom",
+      "accord_2_role": "support",
+      "accord_2_ml": 3.4,
+      "accord_3_nm": "Vetiver",
+      "accord_3_role": "contrast",
+      "accord_3_ml": 2.4,
+      "total_accord_ml": 10.0,
+      "match_score": 88,
+      "name": "Dewed Rose Structure",
+      "short_description": "An airy romantic floral shaped by clean brightness and a dry grounded edge.",
+      "fragrance_family": "Fresh Floral Woods",
+      "visual_family_id": "fresh_floral",
+      "personality_tags": [
+        "romantic",
+        "modern",
+        "grounded"
+      ]
+    },
+    {
+      "id": "rec_03",
+      "rank": 3,
+      "accord_1_nm": "OmbreNoir",
+      "accord_1_role": "core",
+      "accord_1_ml": 3.6,
+      "accord_2_nm": "AmberPatchouli",
+      "accord_2_role": "support",
+      "accord_2_ml": 3.1,
+      "accord_3_nm": "BergamotBlush",
+      "accord_3_role": "contrast",
+      "accord_3_ml": 3.3,
+      "total_accord_ml": 10.0,
+      "match_score": 83,
+      "name": "Shadowed Amber Woods",
+      "short_description": "Dark, layered and refined with smoky depth balanced by a brighter polished edge.",
+      "fragrance_family": "Dark Amber Woods",
+      "visual_family_id": "oriental_dark",
+      "personality_tags": [
+        "mysterious",
+        "sophisticated",
+        "confident"
+      ]
+    }
+  ]
+}

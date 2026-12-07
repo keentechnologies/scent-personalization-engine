@@ -1,10 +1,6 @@
 import enum
 
 class AccordKey(str, enum.Enum):
-    """
-    Standardized unique keys for each of the 24 accords.
-    These keys are used in the database and code calculations.
-    """
     # Top Notes
     OCEAN_BREEZE = "a1"
     OCEANIC_MIST = "a2"

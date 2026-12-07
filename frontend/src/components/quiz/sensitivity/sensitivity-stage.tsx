@@ -5,30 +5,9 @@ import { useRouter } from "next/navigation";
 import {
   submitSensitivityStage,
   getSensitivityStage,
-} from "@/services/api/sensitivity";
-
-const questions = [
-  {
-    key: "has_migraine_issues",
-    question: "Do you frequently experience migraine attacks?",
-  },
-  {
-    key: "has_respiratory_issues",
-    question: "Do you have respiratory conditions such as asthma?",
-  },
-  {
-    key: "has_skin_sensitivity",
-    question: "Do you have sensitive skin or irritation from fragrances?",
-  },
-  {
-    key: "has_body_odour_concern",
-    question: "Are you concerned fragrances may worsen body odour?",
-  },
-  {
-    key: "has_strong_smell_discomfort",
-    question: "Do you find strong fragrances uncomfortable?",
-  },
-];
+} from "@/services/api/quiz";
+import { getSessionId } from "@/services/session";
+import { sensitivityQuestions as questions } from "@/constants/quiz";
 
 type SensitivityState = {
   has_migraine_issues: boolean | null;
@@ -61,7 +40,7 @@ export default function SensitivityStage() {
   const handleSubmit = async () => {
     try {
       setLoading(true);
-      const sessionId = localStorage.getItem("session_id");
+      const sessionId = getSessionId();
 
       if (!sessionId) {
         throw new Error("Session not found");
@@ -90,7 +69,7 @@ export default function SensitivityStage() {
   useEffect(() => {
     const fetchSensitivityStage = async () => {
       try {
-        const sessionId = localStorage.getItem("session_id");
+        const sessionId = getSessionId();
         if (!sessionId) {
           return;
         }

@@ -1,0 +1,6 @@
+﻿min_score,max_score,classification,question_assignment,agent_meaning
+75,100,reinforcement_emotion,external_perception,A quality already strongly supported by the wearer profile and suitable to project clearly.
+55,74.999,supporting_emotion,both,A quality reasonably consistent with the wearer and useful as supporting nuance internally and externally.
+35,54.999,weak_secondary_emotion,internal_feeling,A quality only moderately supported by the profile and better treated as a secondary feeling than a defining outward identity.
+15,34.999,aspirational_emotion,internal_feeling,A quality weakly represented naturally and therefore potentially meaningful as something the wearer wants the fragrance to help evoke.
+0,14.999,usually_ignore,none,Too weakly supported to influence emotional intent unless a fail-safe explicitly requires it.

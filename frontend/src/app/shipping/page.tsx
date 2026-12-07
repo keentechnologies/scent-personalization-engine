@@ -29,7 +29,6 @@ export default function ShippingPage() {
 
   const [consigneeName, setConsigneeName] = useState("");
   const [phoneNumber, setPhoneNumber] = useState("");
-  const [secondaryPhone, setSecondaryPhone] = useState("");
   const [addressType, setAddressType] = useState("home");
   const [addressLine1, setAddressLine1] = useState("");
   const [addressLine2, setAddressLine2] = useState("");
@@ -81,7 +80,6 @@ export default function ShippingPage() {
     setEditingAddress(null);
     setConsigneeName("");
     setPhoneNumber(userPhoneNumber);
-    setSecondaryPhone("");
     setAddressType("home");
     setAddressLine1("");
     setAddressLine2("");
@@ -132,7 +130,6 @@ export default function ShippingPage() {
     setEditingAddress(addr);
     setConsigneeName(addr.consignee_name);
     setPhoneNumber(addr.phone_number);
-    setSecondaryPhone(addr.secondary_phone_number || "");
     setAddressType(addr.address_type);
     setAddressLine1(addr.address_line_1);
     setAddressLine2(addr.address_line_2 || "");
@@ -146,15 +143,11 @@ export default function ShippingPage() {
   // Enforces frontend character limits and phone/pincode constraints
   const validateForm = (): boolean => {
     if (consigneeName.trim().length < 3) {
-      setFormError("Consignee name must be at least 3 characters.");
+      setFormError("Full name must be at least 3 characters.");
       return false;
     }
     if (!/^[6-9]\d{9}$/.test(phoneNumber)) {
       setFormError("Please enter a valid 10-digit mobile number.");
-      return false;
-    }
-    if (secondaryPhone && !/^[6-9]\d{9}$/.test(secondaryPhone)) {
-      setFormError("Secondary phone number must be a valid 10-digit number.");
       return false;
     }
     if (addressLine1.trim().length < 3) {
@@ -183,7 +176,6 @@ export default function ShippingPage() {
     const payload: AddressPayload = {
       consignee_name: consigneeName.trim(),
       phone_number: phoneNumber,
-      secondary_phone_number: secondaryPhone ? secondaryPhone : undefined,
       address_type: addressType,
       address_line_1: addressLine1.trim(),
       address_line_2: addressLine2.trim() ? addressLine2.trim() : undefined,
@@ -230,73 +222,69 @@ export default function ShippingPage() {
   }
 
   return (
-    <main style={{ minHeight: "100vh", background: "#151311", paddingBottom: "120px" }}>
+    <main className="min-h-screen bg-[#151311] pb-32">
       {/* Header */}
-      <div style={{ borderBottom: "1px solid #1d1a17", padding: "28px 32px 24px", background: "rgba(21,19,17,0.95)", position: "sticky", top: 0, zIndex: 10 }}>
-        <h1 className="heading-serif" style={{ fontSize: "28px", marginBottom: "4px" }}>
+      <div className="border-b border-[#1d1a17] px-4 sm:px-8 py-5 sm:py-7 bg-[#151311]/95 sticky top-0 z-10 backdrop-blur-md">
+        <h1 className="heading-serif text-2xl sm:text-3xl mb-1 text-[#f3efe8]">
           Shipping Address
         </h1>
-        <p style={{ color: "#6b6057", fontSize: "13px" }}>
+        <p className="text-[#6b6057] text-[13px]">
           Choose your delivery destination
         </p>
       </div>
 
-      <div style={{ maxWidth: "600px", margin: "0 auto", padding: "32px 24px" }}>
-        {error && <p style={{ color: "#b94a48", marginBottom: "16px" }}>{error}</p>}
+      <div className="max-w-[600px] mx-auto px-4 sm:px-6 py-6 sm:py-8">
+        {error && <p className="text-[#b94a48] text-sm mb-4">{error}</p>}
 
         {/* Addresses list */}
         {!showForm && (
-          <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
+          <div className="flex flex-col gap-4">
             {addresses.map((addr) => (
               <div
                 key={addr.id}
                 onClick={() => setSelectedAddressId(addr.id)}
-                style={{
-                  background: "#1d1a17",
-                  border: selectedAddressId === addr.id ? "1.5px solid #c4823a" : "1px solid #332d28",
-                  borderRadius: "16px",
-                  padding: "20px",
-                  cursor: "pointer",
-                  position: "relative",
-                  transition: "all 0.2s ease",
-                }}
+                className={`p-4 sm:p-5 rounded-2xl cursor-pointer relative transition-all duration-200 ${
+                  selectedAddressId === addr.id
+                    ? "bg-[#1d1a17] border-[1.5px] border-[#c4823a] shadow-md"
+                    : "bg-[#1d1a17] border border-[#332d28] hover:border-[#b8aea1]/30"
+                }`}
               >
                 {/* Default indicator */}
                 {addr.is_default && (
-                  <span style={{ position: "absolute", top: "16px", right: "16px", fontSize: "9px", background: "rgba(196,130,58,0.12)", color: "#c4823a", border: "1px solid rgba(196,130,58,0.2)", borderRadius: "4px", padding: "2px 8px", fontWeight: 700 }}>
+                  <span className="absolute top-4 right-4 text-[9px] bg-[#c4823a]/12 text-[#c4823a] border border-[#c4823a]/25 rounded px-2 py-0.5 font-bold">
                     DEFAULT
                   </span>
                 )}
 
-                <h3 className="heading-serif" style={{ fontSize: "18px", color: "#f3efe8", marginBottom: "4px" }}>
+                <h3 className="heading-serif text-base sm:text-lg text-[#f3efe8] mb-1">
                   {addr.consignee_name}
                 </h3>
-                <span style={{ fontSize: "10px", color: "#6b6057", background: "rgba(255,255,255,0.04)", borderRadius: "4px", padding: "2px 6px", textTransform: "uppercase", fontWeight: 600 }}>
+                <span className="text-[10px] text-[#6b6057] bg-white/[0.04] rounded px-1.5 py-0.5 uppercase font-semibold">
                   {addr.address_type}
                 </span>
 
-                <p style={{ color: "#b8aea1", fontSize: "14px", marginTop: "12px", lineHeight: "1.5" }}>
+                <p className="text-[#b8aea1] text-[13px] sm:text-[14px] mt-3 leading-relaxed break-words">
                   {addr.address_line_1}
                   {addr.address_line_2 && `, ${addr.address_line_2}`}
                   <br />
                   {addr.city}, {addr.state} - {addr.pincode}
                 </p>
 
-                <p style={{ color: "#6b6057", fontSize: "13px", marginTop: "10px" }}>
-                  Phone: {addr.phone_number} {addr.secondary_phone_number && `/ ${addr.secondary_phone_number}`}
+                <p className="text-[#6b6057] text-[12.5px] mt-2.5">
+                  Phone: {addr.phone_number}
                 </p>
 
                 {/* Edit / Delete footer */}
-                <div style={{ display: "flex", gap: "16px", marginTop: "16px", borderTop: "1px solid #332d28", paddingTop: "12px" }}>
+                <div className="flex gap-4 mt-4 pt-3 border-t border-[#332d28]">
                   <button
                     onClick={(e) => { e.stopPropagation(); openEditForm(addr); }}
-                    style={{ background: "transparent", border: "none", color: "#c4823a", cursor: "pointer", fontSize: "13px" }}
+                    className="bg-transparent border-none text-[#c4823a] cursor-pointer text-[13px] hover:underline"
                   >
                     Edit
                   </button>
                   <button
                     onClick={(e) => handleDelete(addr.id, e)}
-                    style={{ background: "transparent", border: "none", color: "#b94a48", cursor: "pointer", fontSize: "13px" }}
+                    className="bg-transparent border-none text-[#b94a48] cursor-pointer text-[13px] hover:underline"
                   >
                     Delete
                   </button>
@@ -304,7 +292,7 @@ export default function ShippingPage() {
               </div>
             ))}
 
-            <button className="btn-outline" onClick={openAddForm} style={{ height: "54px", borderRadius: "16px" }}>
+            <button className="btn-outline h-12 sm:h-14 rounded-2xl text-sm font-semibold" onClick={openAddForm}>
               + Add New Address
             </button>
           </div>
@@ -312,54 +300,44 @@ export default function ShippingPage() {
 
         {/* Address edit/add form */}
         {showForm && (
-          <form onSubmit={handleFormSubmit} style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
-            <h2 className="heading-serif" style={{ fontSize: "22px", color: "#f3efe8" }}>
+          <form onSubmit={handleFormSubmit} className="flex flex-col gap-4">
+            <h2 className="heading-serif text-xl sm:text-2xl text-[#f3efe8]">
               {editingAddress ? "Edit Shipping Address" : "New Shipping Address"}
             </h2>
 
-            {formError && <p style={{ color: "#b94a48", fontSize: "13px" }}>{formError}</p>}
+            {formError && <p className="text-[#b94a48] text-[13px]">{formError}</p>}
 
             <div>
-              <label style={{ display: "block", fontSize: "12px", color: "#6b6057", marginBottom: "6px" }}>Consignee Name</label>
+              <label className="block text-xs text-[#6b6057] mb-1.5">Full Name</label>
               <input
                 type="text"
                 required
+                placeholder="Enter full name"
                 value={consigneeName}
                 onChange={(e) => setConsigneeName(e.target.value)}
-                style={{ width: "100%", height: "48px", background: "#1d1a17", border: "1px solid #332d28", borderRadius: "10px", padding: "0 16px", color: "#f3efe8" }}
+                className="w-full h-12 bg-[#1d1a17] border border-[#332d28] rounded-xl px-4 text-[#f3efe8] text-sm focus:border-[#c4823a] outline-none"
               />
             </div>
 
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "16px" }}>
-              <div>
-                <label style={{ display: "block", fontSize: "12px", color: "#6b6057", marginBottom: "6px" }}>Phone Number</label>
-                <input
-                  type="text"
-                  required
-                  placeholder="10-digit number"
-                  value={phoneNumber}
-                  onChange={(e) => setPhoneNumber(e.target.value)}
-                  style={{ width: "100%", height: "48px", background: "#1d1a17", border: "1px solid #332d28", borderRadius: "10px", padding: "0 16px", color: "#f3efe8" }}
-                />
-              </div>
-              <div>
-                <label style={{ display: "block", fontSize: "12px", color: "#6b6057", marginBottom: "6px" }}>Secondary Phone (Optional)</label>
-                <input
-                  type="text"
-                  placeholder="10-digit number"
-                  value={secondaryPhone}
-                  onChange={(e) => setSecondaryPhone(e.target.value)}
-                  style={{ width: "100%", height: "48px", background: "#1d1a17", border: "1px solid #332d28", borderRadius: "10px", padding: "0 16px", color: "#f3efe8" }}
-                />
-              </div>
+            <div>
+              <label className="block text-xs text-[#6b6057] mb-1.5">Phone Number</label>
+              <input
+                type="text"
+                required
+                maxLength={10}
+                placeholder="10-digit number"
+                value={phoneNumber}
+                onChange={(e) => setPhoneNumber(e.target.value.replace(/\D/g, ""))}
+                className="w-full h-12 bg-[#1d1a17] border border-[#332d28] rounded-xl px-4 text-[#f3efe8] text-sm focus:border-[#c4823a] outline-none"
+              />
             </div>
 
             <div>
-              <label style={{ display: "block", fontSize: "12px", color: "#6b6057", marginBottom: "6px" }}>Address Type</label>
+              <label className="block text-xs text-[#6b6057] mb-1.5">Address Type</label>
               <select
                 value={addressType}
                 onChange={(e) => setAddressType(e.target.value)}
-                style={{ width: "100%", height: "48px", background: "#1d1a17", border: "1px solid #332d28", borderRadius: "10px", padding: "0 16px", color: "#f3efe8" }}
+                className="w-full h-12 bg-[#1d1a17] border border-[#332d28] rounded-xl px-4 text-[#f3efe8] text-sm focus:border-[#c4823a] outline-none"
               >
                 <option value="home">Home</option>
                 <option value="work">Work</option>
@@ -368,51 +346,51 @@ export default function ShippingPage() {
             </div>
 
             <div>
-              <label style={{ display: "block", fontSize: "12px", color: "#6b6057", marginBottom: "6px" }}>Address Line 1</label>
+              <label className="block text-xs text-[#6b6057] mb-1.5">Address Line 1</label>
               <input
                 type="text"
                 required
                 placeholder="House / Flat no, Building name"
                 value={addressLine1}
                 onChange={(e) => setAddressLine1(e.target.value)}
-                style={{ width: "100%", height: "48px", background: "#1d1a17", border: "1px solid #332d28", borderRadius: "10px", padding: "0 16px", color: "#f3efe8" }}
+                className="w-full h-12 bg-[#1d1a17] border border-[#332d28] rounded-xl px-4 text-[#f3efe8] text-sm focus:border-[#c4823a] outline-none"
               />
             </div>
 
             <div>
-              <label style={{ display: "block", fontSize: "12px", color: "#6b6057", marginBottom: "6px" }}>Address Line 2</label>
+              <label className="block text-xs text-[#6b6057] mb-1.5">Address Line 2</label>
               <input
                 type="text"
                 placeholder="Area, Street, Sector"
                 value={addressLine2}
                 onChange={(e) => setAddressLine2(e.target.value)}
-                style={{ width: "100%", height: "48px", background: "#1d1a17", border: "1px solid #332d28", borderRadius: "10px", padding: "0 16px", color: "#f3efe8" }}
+                className="w-full h-12 bg-[#1d1a17] border border-[#332d28] rounded-xl px-4 text-[#f3efe8] text-sm focus:border-[#c4823a] outline-none"
               />
             </div>
 
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: "12px" }}>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
-                <label style={{ display: "block", fontSize: "12px", color: "#6b6057", marginBottom: "6px" }}>City</label>
+                <label className="block text-xs text-[#6b6057] mb-1.5">City</label>
                 <input
                   type="text"
                   required
                   value={city}
                   onChange={(e) => setCity(e.target.value)}
-                  style={{ width: "100%", height: "48px", background: "#1d1a17", border: "1px solid #332d28", borderRadius: "10px", padding: "0 16px", color: "#f3efe8" }}
+                  className="w-full h-12 bg-[#1d1a17] border border-[#332d28] rounded-xl px-4 text-[#f3efe8] text-sm focus:border-[#c4823a] outline-none"
                 />
               </div>
               <div>
-                <label style={{ display: "block", fontSize: "12px", color: "#6b6057", marginBottom: "6px" }}>State</label>
+                <label className="block text-xs text-[#6b6057] mb-1.5">State</label>
                 <input
                   type="text"
                   required
                   value={state}
                   onChange={(e) => setState(e.target.value)}
-                  style={{ width: "100%", height: "48px", background: "#1d1a17", border: "1px solid #332d28", borderRadius: "10px", padding: "0 16px", color: "#f3efe8" }}
+                  className="w-full h-12 bg-[#1d1a17] border border-[#332d28] rounded-xl px-4 text-[#f3efe8] text-sm focus:border-[#c4823a] outline-none"
                 />
               </div>
               <div>
-                <label style={{ display: "block", fontSize: "12px", color: "#6b6057", marginBottom: "6px" }}>Pincode</label>
+                <label className="block text-xs text-[#6b6057] mb-1.5">Pincode</label>
                 <input
                   type="text"
                   required
@@ -420,16 +398,16 @@ export default function ShippingPage() {
                   placeholder="6 digits"
                   value={pincode}
                   onChange={(e) => handlePincodeChange(e.target.value)}
-                  style={{ width: "100%", height: "48px", background: "#1d1a17", border: "1px solid #332d28", borderRadius: "10px", padding: "0 16px", color: "#f3efe8" }}
+                  className="w-full h-12 bg-[#1d1a17] border border-[#332d28] rounded-xl px-4 text-[#f3efe8] text-sm focus:border-[#c4823a] outline-none"
                 />
               </div>
             </div>
 
-            <div style={{ display: "flex", gap: "12px", marginTop: "16px" }}>
-              <button type="submit" className="btn-gold" style={{ flex: 1, height: "50px", borderRadius: "12px" }}>
+            <div className="flex gap-3 mt-3">
+              <button type="submit" className="btn-gold flex-1 h-12 rounded-xl text-sm font-bold">
                 {editingAddress ? "Save Changes" : "Save Address"}
               </button>
-              <button type="button" className="btn-outline" onClick={() => setShowForm(false)} style={{ height: "50px", borderRadius: "12px" }}>
+              <button type="button" className="btn-outline h-12 px-6 rounded-xl text-sm" onClick={() => setShowForm(false)}>
                 Cancel
               </button>
             </div>
@@ -439,12 +417,12 @@ export default function ShippingPage() {
 
       {/* Sticky Bottom Actions */}
       {!showForm && addresses.length > 0 && (
-        <div style={{ position: "fixed", bottom: 0, left: 0, right: 0, padding: "20px 24px", background: "rgba(21,19,17,0.97)", borderTop: "1px solid #332d28", backdropFilter: "blur(12px)", zIndex: 10 }}>
-          <div style={{ maxWidth: "600px", margin: "0 auto", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-            <button className="btn-outline" onClick={() => router.push("/cart")} style={{ height: "48px", borderRadius: "10px", padding: "0 24px" }}>
+        <div className="fixed bottom-0 left-0 right-0 p-4 sm:py-5 sm:px-6 bg-[#151311]/95 border-t border-[#332d28] backdrop-blur-md z-10">
+          <div className="max-w-[600px] mx-auto flex justify-between items-center gap-3">
+            <button className="btn-outline h-12 px-4 sm:px-6 rounded-xl text-xs sm:text-sm font-medium" onClick={() => router.push("/cart")}>
               ← Cart
             </button>
-            <button className="btn-gold" onClick={handleProceedToPayment} style={{ height: "48px", borderRadius: "10px", padding: "0 28px" }} disabled={!selectedAddressId}>
+            <button className="btn-gold h-12 px-5 sm:px-7 rounded-xl text-xs sm:text-sm font-bold" onClick={handleProceedToPayment} disabled={!selectedAddressId}>
               Proceed to Payment →
             </button>
           </div>

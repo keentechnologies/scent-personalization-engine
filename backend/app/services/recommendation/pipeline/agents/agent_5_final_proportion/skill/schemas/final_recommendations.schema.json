@@ -1,0 +1,209 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Crafted Sprays Final Recommendations",
+  "type": "object",
+  "required": [
+    "request_id",
+    "recommendations"
+  ],
+  "properties": {
+    "request_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "recommendations": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "rank",
+          "accord_1_nm",
+          "accord_1_role",
+          "accord_1_ml",
+          "accord_2_nm",
+          "accord_2_role",
+          "accord_2_ml",
+          "accord_3_nm",
+          "accord_3_role",
+          "accord_3_ml",
+          "total_accord_ml",
+          "match_score",
+          "name",
+          "short_description",
+          "fragrance_family",
+          "visual_family_id",
+          "personality_tags"
+        ],
+        "properties": {
+          "id": {
+            "enum": [
+              "rec_01",
+              "rec_02",
+              "rec_03"
+            ]
+          },
+          "rank": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 3
+          },
+          "accord_1_nm": {
+            "type": "string",
+            "minLength": 1
+          },
+          "accord_1_role": {
+            "enum": [
+              "core",
+              "support",
+              "modifier",
+              "contrast",
+              "bridge"
+            ]
+          },
+          "accord_1_ml": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "accord_2_nm": {
+            "type": "string",
+            "minLength": 1
+          },
+          "accord_2_role": {
+            "enum": [
+              "core",
+              "support",
+              "modifier",
+              "contrast",
+              "bridge"
+            ]
+          },
+          "accord_2_ml": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "accord_3_nm": {
+            "type": "string",
+            "minLength": 1
+          },
+          "accord_3_role": {
+            "enum": [
+              "core",
+              "support",
+              "modifier",
+              "contrast",
+              "bridge"
+            ]
+          },
+          "accord_3_ml": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "total_accord_ml": {
+            "const": 10
+          },
+          "match_score": {
+            "type": "integer",
+            "minimum": 80,
+            "maximum": 95
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "short_description": {
+            "type": "string",
+            "minLength": 1
+          },
+          "fragrance_family": {
+            "type": "string",
+            "minLength": 1
+          },
+          "visual_family_id": {
+            "enum": [
+              "fresh_citrus",
+              "fresh_green",
+              "fresh_aquatic",
+              "fresh_woody",
+              "fresh_herbal",
+              "woody_dry",
+              "woody_smoky",
+              "woody_spicy",
+              "woody_luxury",
+              "amber_soft",
+              "amber_warm",
+              "amber_spicy",
+              "amber_resin",
+              "floral_white",
+              "floral_powdery",
+              "floral_fruity",
+              "floral_fresh",
+              "musk_clean",
+              "musk_skin",
+              "musk_soft",
+              "oriental_dark",
+              "oriental_spicy",
+              "oriental_sweet",
+              "gourmand_vanilla",
+              "gourmand_coffee",
+              "gourmand_chocolate",
+              "leather_dark",
+              "leather_smoky",
+              "oud_soft",
+              "oud_modern",
+              "oud_intense",
+              "fresh_floral",
+              "fresh_fruit",
+              "citrus_marine",
+              "green_tea"
+            ]
+          },
+          "personality_tags": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "uniqueItems": true,
+            "items": {
+              "enum": [
+                "confident",
+                "professional",
+                "approachable",
+                "elegant",
+                "minimalist",
+                "bold",
+                "creative",
+                "energetic",
+                "calm",
+                "sophisticated",
+                "luxurious",
+                "playful",
+                "charismatic",
+                "romantic",
+                "mysterious",
+                "adventurous",
+                "classic",
+                "modern",
+                "refined",
+                "fresh",
+                "warm",
+                "clean",
+                "versatile",
+                "independent",
+                "ambitious",
+                "artistic",
+                "grounded",
+                "optimistic",
+                "powerful",
+                "comforting"
+              ]
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

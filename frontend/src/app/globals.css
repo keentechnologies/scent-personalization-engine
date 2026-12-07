@@ -157,6 +157,15 @@ body {
   background-color: rgba(196, 130, 58, .06) !important;
 }
 
+.btn-outline:disabled {
+  opacity: 0.45 !important;
+  border-color: #332d28 !important;
+  background-color: transparent !important;
+  color: #b8aea1 !important;
+  cursor: not-allowed !important;
+  transform: none !important;
+}
+
 .card {
   background-color: var(--color-card);
   border: 1px solid var(--color-border);

@@ -1,0 +1,126 @@
+{
+  "version": "1.0",
+  "accord_count": 24,
+  "accords": [
+    {
+      "display_name": "OceanBreeze",
+      "accord_id": "ocean_breeze",
+      "brief_file": "knowledge/accord_briefs/ocean_breeze.md"
+    },
+    {
+      "display_name": "OceanicMist",
+      "accord_id": "oceanic_mist",
+      "brief_file": "knowledge/accord_briefs/oceanic_mist.md"
+    },
+    {
+      "display_name": "CitrusElixir",
+      "accord_id": "citrus_elixir",
+      "brief_file": "knowledge/accord_briefs/citrus_elixir.md"
+    },
+    {
+      "display_name": "Frangipani",
+      "accord_id": "frangipani",
+      "brief_file": "knowledge/accord_briefs/frangipani.md"
+    },
+    {
+      "display_name": "SpicedWoods",
+      "accord_id": "spiced_woods",
+      "brief_file": "knowledge/accord_briefs/spiced_woods.md"
+    },
+    {
+      "display_name": "AmberPatchouli",
+      "accord_id": "amber_patchouli",
+      "brief_file": "knowledge/accord_briefs/amber_patchouli.md"
+    },
+    {
+      "display_name": "Vetiver",
+      "accord_id": "vetiver",
+      "brief_file": "knowledge/accord_briefs/vetiver.md"
+    },
+    {
+      "display_name": "RoseandDew",
+      "accord_id": "rose_and_dew",
+      "brief_file": "knowledge/accord_briefs/rose_and_dew.md"
+    },
+    {
+      "display_name": "FloralMirage",
+      "accord_id": "floral_mirage",
+      "brief_file": "knowledge/accord_briefs/floral_mirage.md"
+    },
+    {
+      "display_name": "GardeniaDream",
+      "accord_id": "gardenia_dream",
+      "brief_file": "knowledge/accord_briefs/gardenia_dream.md"
+    },
+    {
+      "display_name": "Earthbound",
+      "accord_id": "earthbound",
+      "brief_file": "knowledge/accord_briefs/earthbound.md"
+    },
+    {
+      "display_name": "BergamotBlush",
+      "accord_id": "bergamot_blush",
+      "brief_file": "knowledge/accord_briefs/bergamot_blush.md"
+    },
+    {
+      "display_name": "NeroliBloom",
+      "accord_id": "neroli_bloom",
+      "brief_file": "knowledge/accord_briefs/neroli_bloom.md"
+    },
+    {
+      "display_name": "LilyoftheValley",
+      "accord_id": "lily_of_the_valley",
+      "brief_file": "knowledge/accord_briefs/lily_of_the_valley.md"
+    },
+    {
+      "display_name": "CinnamonPink",
+      "accord_id": "cinnamon_pink",
+      "brief_file": "knowledge/accord_briefs/cinnamon_pink.md"
+    },
+    {
+      "display_name": "PepperPout",
+      "accord_id": "pepper_pout",
+      "brief_file": "knowledge/accord_briefs/pepper_pout.md"
+    },
+    {
+      "display_name": "JasmineClassic",
+      "accord_id": "jasmine_classic",
+      "brief_file": "knowledge/accord_briefs/jasmine_classic.md"
+    },
+    {
+      "display_name": "PeonyBlush",
+      "accord_id": "peony_blush",
+      "brief_file": "knowledge/accord_briefs/peony_blush.md"
+    },
+    {
+      "display_name": "VanillaDream",
+      "accord_id": "vanilla_dream",
+      "brief_file": "knowledge/accord_briefs/vanilla_dream.md"
+    },
+    {
+      "display_name": "CoffeeRush",
+      "accord_id": "coffee_rush",
+      "brief_file": "knowledge/accord_briefs/coffee_rush.md"
+    },
+    {
+      "display_name": "ChocolateCreme",
+      "accord_id": "chocolate_creme",
+      "brief_file": "knowledge/accord_briefs/chocolate_creme.md"
+    },
+    {
+      "display_name": "Saltedcaramel",
+      "accord_id": "salted_caramel",
+      "brief_file": "knowledge/accord_briefs/salted_caramel.md"
+    },
+    {
+      "display_name": "AlmondMilk",
+      "accord_id": "almond_milk",
+      "brief_file": "knowledge/accord_briefs/almond_milk.md"
+    },
+    {
+      "display_name": "OmbreNoir",
+      "accord_id": "ombre_noir",
+      "brief_file": "knowledge/accord_briefs/ombre_noir.md"
+    }
+  ]
+}

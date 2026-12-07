@@ -1,0 +1,13 @@
+﻿occasion,primary_application,refresh_allowed,refresh_condition
+daily_wear,"After getting ready, before starting the day.",False,
+office_work,After getting ready and before leaving for work.,True,Before an important meeting or later in a long workday if a refresh is needed.
+interview,After getting ready and shortly before leaving for the interview.,False,
+college_classes,After getting ready and before leaving for college or classes.,False,
+casual_daytime_outing,After getting ready and before leaving for the outing.,False,
+gym_workout,Preferably after the workout and shower.,False,
+travel_long_commute,Before leaving home for the journey.,True,During a long journey after several hours if a refresh is needed.
+evening_outing,After getting ready in the evening and before leaving.,False,
+date_night,After getting ready and before leaving for the date.,False,
+party_social_night_out,After getting ready and before leaving for the social event.,False,
+festival_celebration,After getting dressed and before leaving for the celebration or gathering.,False,
+after_shower_freshening,Immediately after showering or changing into fresh clothes.,False,

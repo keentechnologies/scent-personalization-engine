@@ -1,0 +1,6 @@
+﻿min_score,max_score,bucket,agent_priority
+0,29.999,weak,ignore_or_negative_evidence
+30,49.999,minor,low
+50,69.999,moderate,medium
+70,84.999,strong,high
+85,100,very_strong,very_high

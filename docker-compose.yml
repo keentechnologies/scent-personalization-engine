@@ -28,6 +28,8 @@ services:
     ports:
       - "8000:8000"
 
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+
     volumes:
       - ./backend:/app
 
@@ -35,7 +37,7 @@ services:
       - postgres
 
     env_file:
-      - .env
+      - ./backend/.env
 
   redis:
     image: redis:7-alpine
@@ -44,7 +46,20 @@ services:
     ports:
       - "6379:6379"
 
-
+  mosquitto:
+    image: eclipse-mosquitto:2.0
+    container_name: perfume_mqtt
+    restart: unless-stopped
+    ports:
+      - "1883:1883"   # Standard MQTT Port for ESP32
+      - "9001:9001"   # MQTT over WebSockets for Web UI
+    volumes:
+      - ./mosquitto/config/mosquitto.conf:/mosquitto/config/mosquitto.conf
+      - mosquitto_data:/mosquitto/data
+      - mosquitto_log:/mosquitto/log
 
 volumes:
   postgres_data:
+  mosquitto_data:
+  mosquitto_log:
+

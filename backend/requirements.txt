@@ -13,3 +13,7 @@ httpx
 openai
 openpyxl
 razorpay
+paho-mqtt>=1.6.1,<2.0.0
+langgraph
+langchain-core
+langchain-openai

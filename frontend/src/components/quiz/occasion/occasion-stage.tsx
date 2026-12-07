@@ -2,11 +2,12 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { occasionOptions } from "@/constants/occasion-options";
+import { occasionOptions } from "@/constants/quiz/occasion-options";
 import {
   submitOccasionStage,
   getOccasionStage,
-} from "@/services/api/occasion";
+} from "@/services/api/quiz";
+import { getSessionId } from "@/services/session";
 
 type OccasionState = Record<string, boolean>;
 
@@ -40,7 +41,7 @@ export default function OccasionStage() {
     try {
       setLoading(true);
       setValidationError("");
-      const sessionId = localStorage.getItem("session_id");
+      const sessionId = getSessionId();
 
       if (!sessionId) {
         throw new Error("Session not found");
@@ -64,7 +65,7 @@ export default function OccasionStage() {
   useEffect(() => {
     const fetchOccasionStage = async () => {
       try {
-        const sessionId = localStorage.getItem("session_id");
+        const sessionId = getSessionId();
         if (!sessionId) {
           return;
         }
@@ -98,36 +99,51 @@ export default function OccasionStage() {
         </p>
       </div>
 
-      {/* ── Occasions Cloud ── */}
-      <div className="mt-8 flex flex-wrap gap-2.5 flex-1 content-start">
-        {occasionOptions.map((item) => (
-          <button
-            key={item.key}
-            type="button"
-            onClick={() => handleToggle(item.key)}
-            className={`rounded-full px-5 py-2.5 text-[14px] font-semibold border transition-all duration-250 cursor-pointer active:scale-[0.96] ${
-              answers[item.key]
-                ? "border-gold bg-[#c4823a] text-[#1a1410] shadow-[0_4px_15px_rgba(196,130,58,0.2)]"
-                : "border-border bg-[#1d1a17]/50 text-text-secondary hover:border-gold/60 hover:bg-[#24201d]/60"
-            }`}
-          >
-            {item.label}
-          </button>
-        ))}
+      {/* ── Occasions Grid ── */}
+      <div className="mt-8 grid grid-cols-2 gap-2.5 sm:gap-3 flex-1 content-start">
+        {occasionOptions.map((item) => {
+          const isSelected = answers[item.key];
+          return (
+            <button
+              key={item.key}
+              type="button"
+              onClick={() => handleToggle(item.key)}
+              className={`min-h-[52px] h-full w-full rounded-2xl border text-[13px] sm:text-[14px] font-semibold leading-snug transition-all duration-200 cursor-pointer active:scale-[0.97] flex items-center justify-center text-center px-3 py-2.5 ${
+                isSelected
+                  ? "border-gold bg-[#c4823a] text-[#1a1410] shadow-[0_4px_16px_rgba(196,130,58,0.22)] font-semibold"
+                  : "border-border bg-[#1d1a17]/50 text-text-secondary hover:border-gold/60 hover:bg-[#24201d]/60 hover:text-[#f3efe8]"
+              }`}
+            >
+              <span>{item.label}</span>
+            </button>
+          );
+        })}
       </div>
 
       {/* ── Selection Count and Error Info ── */}
-      <div className="mt-6">
+      <div className="mt-6 flex items-center justify-between">
         <p className="text-[13px] font-semibold uppercase tracking-[0.12em] text-text-secondary">
-          {selectedCount} Selected (Min 1)
+          {selectedCount} Selected{" "}
+          <span className={selectedCount >= 1 ? "text-gold font-bold" : "text-text-secondary/70"}>
+            (Min 1)
+          </span>
         </p>
 
-        {validationError && (
-          <p className="mt-2 text-sm text-error font-medium">
-            {validationError}
-          </p>
+        {selectedCount >= 1 && (
+          <span className="text-[12px] font-semibold text-gold flex items-center gap-1">
+            <svg className="w-3.5 h-3.5" viewBox="0 0 20 20" fill="currentColor">
+              <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+            </svg>
+            Ready
+          </span>
         )}
       </div>
+
+      {validationError && (
+        <p className="mt-2 text-sm text-error font-medium">
+          {validationError}
+        </p>
+      )}
 
       {/* ── Continue & Back Buttons ── */}
       <div className="mt-8 pt-4">
