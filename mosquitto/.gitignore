@@ -1,0 +1,5 @@
+# Mosquitto runtime data & logs (keep config/ tracked)
+data/
+log/
+*.log
+.DS_Store

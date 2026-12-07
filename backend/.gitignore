@@ -1,0 +1,27 @@
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# Python Virtual Environments & Cache
+.venv/
+venv/
+ENV/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local Databases, Temp & Logs
+*.db
+*.sqlite
+*.sqlite3
+*.log
+logs/
+temp/
+
+# OS
+.DS_Store
