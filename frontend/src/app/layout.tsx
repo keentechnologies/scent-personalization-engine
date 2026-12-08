@@ -1,6 +1,7 @@
 import "./globals.css";
 import { Cormorant_Garamond, Inter } from "next/font/google";
 import Script from "next/script";
+import { Toaster } from "sonner";
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
@@ -30,6 +31,7 @@ export default function RootLayout({
     <html lang="en" className={`${cormorant.variable} ${inter.variable}`}>
       <body className="grain-overlay font-sans">
         {children}
+        <Toaster richColors position="top-center" theme="dark" />
 
         <Script
           src="https://verify.msg91.com/otp-provider.js"
