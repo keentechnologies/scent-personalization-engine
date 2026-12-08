@@ -29,7 +29,6 @@ def get_user_by_identifier(
     db: Session,
     identifier: str,
 ) -> User | None:
-    """Finds a user by case-insensitive email or exact phone number."""
     normalized = identifier.strip()
     if not normalized:
         return None
@@ -105,7 +104,6 @@ def authenticate_promo_user(
     identifier: str,
     password: str,
 ) -> dict | None:
-    """Authenticates a Promotions Portal user via email or mobile + password."""
     user = get_user_by_identifier(db, identifier)
     if not user:
         return None

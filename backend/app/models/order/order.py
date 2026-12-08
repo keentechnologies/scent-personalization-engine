@@ -51,6 +51,12 @@ class Order(Base):
         nullable=False,
     )
 
+    delivery_discount: Mapped[float] = mapped_column(
+        Numeric(10, 2),
+        nullable=False,
+        default=0.0,
+    )
+
     discount_amount: Mapped[float] = mapped_column(
         Numeric(10, 2),
         nullable=False,

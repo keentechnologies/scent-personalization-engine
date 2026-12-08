@@ -346,16 +346,23 @@ function CheckoutContent() {
 
                 <div className="flex justify-between text-[13px] sm:text-[14px]">
                   <span className="text-[#b8aea1]">Delivery Charges</span>
-                  {summary.delivery_charge === 0 ? (
-                    <span className="text-[#c4823a] font-bold tracking-wider text-[10.5px] sm:text-[11px] uppercase">
-                      FREE
-                    </span>
-                  ) : (
-                    <span className="font-medium text-[#f3efe8]">
-                      ₹{summary.delivery_charge.toLocaleString()}
-                    </span>
-                  )}
+                  <span className="font-medium text-[#f3efe8]">
+                    ₹{summary.delivery_charge.toLocaleString()}
+                  </span>
                 </div>
+
+                {(summary.delivery_discount ?? 0) > 0 && (
+                  <div className="flex justify-between text-[13px] sm:text-[14px]">
+                    <span className="text-emerald-400">
+                      {(summary.delivery_discount ?? 0) >= summary.delivery_charge
+                        ? "Delivery Fee Discount (Free Delivery)"
+                        : "Delivery Fee Discount"}
+                    </span>
+                    <span className="font-semibold text-emerald-400">
+                      -₹{(summary.delivery_discount ?? 0).toLocaleString()}
+                    </span>
+                  </div>
+                )}
 
                 <div className="flex justify-between text-[13px] sm:text-[14px] pb-3 sm:pb-4 border-b border-[#332d28]/35">
                   <span className="text-[#b8aea1]">Tax / GST</span>
@@ -368,9 +375,9 @@ function CheckoutContent() {
                     <span className="text-xl sm:text-2xl font-extrabold text-[#f3efe8] tracking-tight leading-none">
                       ₹{summary.payable_amount.toLocaleString()}
                     </span>
-                    {summary.discount_amount && summary.discount_amount > 0 && (
+                    {((summary.discount_amount || 0) + (summary.delivery_discount || 0)) > 0 && (
                       <p className="text-[11px] text-emerald-400 font-bold pt-1">
-                        You saved ₹{summary.discount_amount.toLocaleString()}!
+                        You saved ₹{((summary.discount_amount || 0) + (summary.delivery_discount || 0)).toLocaleString()}!
                       </p>
                     )}
                   </div>

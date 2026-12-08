@@ -50,6 +50,8 @@ async def check_pincode_delivery(
             "success": False,
             "valid_pincode": False,
             "free_delivery": False,
+            "delivery_charge": 0.0,
+            "delivery_discount": 0.0,
             "message": "Your entered pincode is not valid. Please enter a correct pincode.",
         }
 
@@ -68,12 +70,18 @@ async def check_pincode_delivery(
         courier_options,
         key=lambda option: option.get("total_charges", float("inf")),
     )
-    cheapest_charge = cheapest_option.get("total_charges", 0)
+    cheapest_charge = round(float(cheapest_option.get("total_charges", 0)), 2)
+    is_free_delivery = cheapest_charge < FREE_DELIVERY_THRESHOLD_INR
+    delivery_discount = (
+        cheapest_charge if is_free_delivery else float(FREE_DELIVERY_THRESHOLD_INR)
+    )
 
     return {
         "success": True,
         "valid_pincode": True,
-        "free_delivery": cheapest_charge < FREE_DELIVERY_THRESHOLD_INR,
+        "free_delivery": is_free_delivery,
+        "delivery_charge": cheapest_charge,
+        "delivery_discount": delivery_discount,
         "message": None,
     }
 

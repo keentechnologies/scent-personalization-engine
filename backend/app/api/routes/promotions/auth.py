@@ -22,7 +22,6 @@ def login_promotions_portal(
     payload: PromoLoginRequest,
     db: Session = Depends(get_db),
 ):
-    """Authenticates Promotions Portal admins and operators using email or phone + password."""
     try:
         auth_result = authenticate_promo_user(db, payload.identifier, payload.password)
     except PermissionError as exc:

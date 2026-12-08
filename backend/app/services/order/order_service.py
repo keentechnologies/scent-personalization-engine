@@ -28,7 +28,7 @@ async def _calculate_order_costs(
     session_id: UUID,
     user_id: UUID,
     pincode: str,
-) -> tuple[float, float, list]:
+) -> tuple[float, float, float, list]:
     cart_items = (
         db.query(CartItem)
         .join(PreCartItem, CartItem.pre_cart_item_id == PreCartItem.id)
@@ -63,15 +63,18 @@ async def _calculate_order_costs(
         )
 
     delivery_charge = 100.0
+    delivery_discount = 100.0
     try:
         delivery_check = await check_pincode_delivery(pincode)
-        if delivery_check.get("free_delivery", False):
-            delivery_charge = 0.0
+        if delivery_check.get("success"):
+            delivery_charge = round(float(delivery_check.get("delivery_charge", 100.0)), 2)
+            delivery_discount = round(float(delivery_check.get("delivery_discount", 100.0)), 2)
     except Exception as exc:
         logger.warning("NimbusPost delivery check failed for pincode %s: %s", pincode, exc)
         delivery_charge = 100.0
+        delivery_discount = 100.0
 
-    return total_items_price, delivery_charge, item_details
+    return total_items_price, delivery_charge, delivery_discount, item_details
 
 
 def _evaluate_discount_and_payable(
@@ -81,6 +84,7 @@ def _evaluate_discount_and_payable(
     total_items_price: float,
     delivery_charge: float,
     coupon_code: str | None,
+    delivery_discount: float = 0.0,
 ) -> dict:
     """Evaluates an optional coupon code and returns discount/payable amounts."""
     discount_amount = 0.0
@@ -108,7 +112,8 @@ def _evaluate_discount_and_payable(
             applied_coupon_id = validation.coupon.id
             applied_coupon_code = validation.coupon.code
 
-    payable_amount = max(0.0, total_items_price + delivery_charge - discount_amount)
+    net_delivery = max(0.0, delivery_charge - delivery_discount)
+    payable_amount = round(max(0.0, total_items_price + net_delivery - discount_amount), 2)
     return {
         "discount_amount": discount_amount,
         "applied_coupon_id": applied_coupon_id,
@@ -165,7 +170,7 @@ async def get_checkout_summary(
         return {"success": False, "message": "Shipping address not found."}
 
     try:
-        total_items_price, delivery_charge, item_details = await _calculate_order_costs(
+        total_items_price, delivery_charge, delivery_discount, item_details = await _calculate_order_costs(
             db, session_id, user_id, address.pincode
         )
     except ValueError as exc:
@@ -195,6 +200,7 @@ async def get_checkout_summary(
         total_items_price=total_items_price,
         delivery_charge=delivery_charge,
         coupon_code=coupon_code,
+        delivery_discount=delivery_discount,
     )
 
     return {
@@ -202,6 +208,7 @@ async def get_checkout_summary(
         "items": formatted_items,
         "total_items_price": total_items_price,
         "delivery_charge": delivery_charge,
+        "delivery_discount": delivery_discount,
         "discount_amount": pricing["discount_amount"],
         "coupon_code": pricing["applied_coupon_code"],
         "coupon_message": pricing["coupon_message"],
@@ -222,7 +229,7 @@ async def create_order(
         return {"success": False, "message": "Shipping address not found."}
 
     try:
-        total_items_price, delivery_charge, item_details = await _calculate_order_costs(
+        total_items_price, delivery_charge, delivery_discount, item_details = await _calculate_order_costs(
             db, session_id, user_id, address.pincode
         )
     except ValueError as exc:
@@ -235,6 +242,7 @@ async def create_order(
         total_items_price=total_items_price,
         delivery_charge=delivery_charge,
         coupon_code=coupon_code,
+        delivery_discount=delivery_discount,
     )
 
     if coupon_code and coupon_code.strip() and not pricing["is_coupon_valid"]:
@@ -249,6 +257,7 @@ async def create_order(
         address_id=address_id,
         total_amount=total_items_price,
         delivery_charge=delivery_charge,
+        delivery_discount=delivery_discount,
         discount_amount=pricing["discount_amount"],
         coupon_id=pricing["applied_coupon_id"],
         coupon_code=pricing["applied_coupon_code"],
@@ -275,6 +284,7 @@ async def create_order(
         "success": True,
         "order_id": str(order.id),
         "payable_amount": float(order.payable_amount),
+        "delivery_discount": float(order.delivery_discount or 0.0),
         "discount_amount": float(order.discount_amount),
         "coupon_code": order.coupon_code,
         "razorpay_order_id": order.razorpay_order_id,
@@ -426,6 +436,7 @@ def get_order_history(db: Session, user_id: UUID) -> list:
                 "status": order.status,
                 "total_amount": float(order.total_amount),
                 "delivery_charge": float(order.delivery_charge),
+                "delivery_discount": float(order.delivery_discount or 0.0),
                 "discount_amount": float(order.discount_amount or 0.0),
                 "coupon_code": order.coupon_code,
                 "payable_amount": float(order.payable_amount),

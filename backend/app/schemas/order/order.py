@@ -38,6 +38,7 @@ class CheckoutSummaryResponse(BaseModel):
     items: List[CheckoutItemDetail]
     total_items_price: float
     delivery_charge: float
+    delivery_discount: float = 0.0
     discount_amount: float = 0.0
     coupon_code: Optional[str] = None
     coupon_message: Optional[str] = None
@@ -56,6 +57,7 @@ class CreateOrderResponse(BaseModel):
     success: bool
     order_id: str
     payable_amount: float
+    delivery_discount: float = 0.0
     discount_amount: float = 0.0
     coupon_code: Optional[str] = None
     razorpay_order_id: Optional[str] = None
@@ -99,6 +101,7 @@ class OrderHistoryResponseItem(BaseModel):
     status: str
     total_amount: float
     delivery_charge: float
+    delivery_discount: float = 0.0
     discount_amount: float = 0.0
     coupon_code: Optional[str] = None
     payable_amount: float

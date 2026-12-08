@@ -28,6 +28,7 @@ export interface CheckoutSummaryResponse {
   items: CheckoutItemDetail[];
   total_items_price: number;
   delivery_charge: number;
+  delivery_discount?: number;
   discount_amount?: number;
   coupon_code?: string;
   coupon_message?: string;
@@ -39,6 +40,7 @@ export interface CreateOrderResponse {
   success: boolean;
   order_id: string;
   payable_amount: number;
+  delivery_discount?: number;
   razorpay_order_id: string;
   razorpay_key_id?: string;
   message?: string;
@@ -65,6 +67,7 @@ export interface OrderHistoryItem {
   status: string;
   total_amount: number;
   delivery_charge: number;
+  delivery_discount?: number;
   payable_amount: number;
   address: CheckoutAddressDetail;
   items: OrderItemHistory[];
